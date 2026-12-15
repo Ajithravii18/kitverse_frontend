@@ -1252,7 +1252,14 @@ export default function Storefront() {
                 .map((slug) => allAvailable.find((p) => p.slug === slug))
                 .filter(Boolean)
             : [];
-          const itemsToRender = matchedFromSlugs.length > 0 ? matchedFromSlugs : FEATURED_KITS;
+          const liveFeatured = catalogProducts.filter((p) => p.featured);
+          const defaultItems =
+            liveFeatured.length > 0
+              ? liveFeatured.slice(0, FEATURED_KITS.length)
+              : catalogProducts.length > 0
+                ? catalogProducts.slice(0, FEATURED_KITS.length)
+                : FEATURED_KITS;
+          const itemsToRender = matchedFromSlugs.length > 0 ? matchedFromSlugs : defaultItems;
           return (
         <section className="mrw-section" id="featured-kits">
           <div className="mrw-container">
