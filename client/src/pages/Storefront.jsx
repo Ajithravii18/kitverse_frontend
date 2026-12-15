@@ -361,7 +361,7 @@ export default function Storefront() {
   const showToast = (msg) => setToastMessage(msg);
 
   useEffect(() => {
-    restore([...FEATURED_KITS, ...PROTOTYPE_KITS, ...SHORTS, ...TRACK_PANTS]);
+    const fallbackCatalog = [...FEATURED_KITS, ...PROTOTYPE_KITS, ...SHORTS, ...TRACK_PANTS];
     const controller = new AbortController();
     fetch('/api/products', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
@@ -370,9 +370,13 @@ export default function Storefront() {
         if (Array.isArray(catalog) && catalog.length > 0) {
           setCatalogProducts(catalog);
           restore(catalog);
+        } else {
+          restore(fallbackCatalog);
         }
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (err.name !== 'AbortError') restore(fallbackCatalog);
+      });
     fetch('/api/content?keys=homepage-hero,announcement-bar,featured-products', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -1784,7 +1788,11 @@ export default function Storefront() {
               {selectedProduct && (
                 <ProductDetailModal
                   product={selectedProduct}
-                  products={[...FEATURED_KITS, ...PROTOTYPE_KITS, ...SHORTS, ...TRACK_PANTS]}
+                  products={
+                    catalogProducts.length > 0
+                      ? catalogProducts
+                      : [...FEATURED_KITS, ...PROTOTYPE_KITS, ...SHORTS, ...TRACK_PANTS]
+                  }
                   cart={cart}
                   onSelectRelated={setSelectedProduct}
                   onClose={() => setSelectedProduct(null)}

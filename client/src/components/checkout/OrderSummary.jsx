@@ -29,8 +29,8 @@ export default function OrderSummary({
   const totalItems = cart.reduce((n, i) => n + i.qty, 0);
 
   return (
-    <aside className="w-full lg:col-span-5 flex" aria-label="Order summary">
-      <div className="w-full rounded-[18px] bg-[#0e0e0e] text-white p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
+    <aside className="w-full lg:col-span-5 lg:sticky lg:top-24" aria-label="Order summary">
+      <div className="w-full rounded-[18px] bg-[#0e0e0e] text-white p-4 sm:p-5 flex flex-col gap-3 shadow-sm">
         <div className="flex flex-col gap-3">
           {/* Header */}
           <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-white/[0.12]">
@@ -48,7 +48,7 @@ export default function OrderSummary({
           </div>
 
           {/* Items List */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-0.5 no-scrollbar">
           {cart.map((item) => (
             <div
               key={item.key}

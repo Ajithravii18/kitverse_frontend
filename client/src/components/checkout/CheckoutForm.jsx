@@ -40,7 +40,7 @@ export default function CheckoutForm({
   const pincodeValid = /^[1-9][0-9]{5}$/.test(String(formData.postcode || '').trim());
 
   return (
-    <form id="checkout-form" onSubmit={submit} className="w-full h-full flex flex-col gap-3" noValidate>
+    <form id="checkout-form" onSubmit={submit} className="w-full flex flex-col gap-3.5" noValidate>
       {/* Compact Member Sign-In Bar */}
       {!authenticated && (
         <div className="rounded-xl bg-[#0e0e0e] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -78,8 +78,8 @@ export default function CheckoutForm({
         </div>
       )}
 
-      {/* Unified Single-Screen Checkout Card */}
-      <div className="flex-1 rounded-[18px] border border-black/[0.08] bg-[#fafafa] p-4 sm:p-5 flex flex-col justify-between gap-4">
+      {/* Unified Checkout Card */}
+      <div className="rounded-[18px] border border-black/[0.08] bg-[#fafafa] p-4 sm:p-5 flex flex-col gap-4">
         {/* 1. Contact */}
         <section className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
@@ -267,113 +267,116 @@ export default function CheckoutForm({
           </div>
         </section>
 
-        {/* 3 & 4. Delivery & Payment Side-by-Side */}
-        <div className="pt-3 border-t border-black/[0.08] grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Delivery Speed */}
-          <section className="flex flex-col gap-2">
+        {/* 3. Delivery Method (Separate Section) */}
+        <section className="pt-3.5 border-t border-black/[0.08] flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0a0a0a]">
               03 · Delivery Method
             </span>
-            {checkingShipping ? (
-              <div className="h-[58px] flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] text-[#6e6e6e]">
-                <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0e0e0e] border-t-transparent animate-spin" />
-                <span>Checking pincode rates…</span>
-              </div>
-            ) : shippingCheckError ? (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-[12px] text-red-800">
-                {shippingCheckError}
-              </div>
-            ) : shippingOptions.length === 0 ? (
-              <div className="h-[58px] flex items-center rounded-xl border border-dashed border-black/[0.14] bg-white px-3 text-[12px] text-[#6e6e6e]">
-                {pincodeValid ? 'Verifying delivery rates…' : 'Enter 6-digit pincode for live rates'}
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                {shippingOptions.map((opt) => {
-                  const active = shippingMethod === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setShippingMethod(opt.id)}
-                      className={`text-left px-3 py-2 rounded-xl border transition-all flex flex-col justify-between gap-0.5 cursor-pointer ${
-                        active
-                          ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
-                          : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-[12.5px] font-semibold truncate">
-                          {opt.id === 'express' ? 'Express' : 'Standard'}
-                        </span>
-                        <span className="text-[12px] font-semibold tabular-nums">
-                          {opt.fee === 0 ? 'Free' : money(opt.fee)}
-                        </span>
-                      </div>
-                      <span className={`text-[11px] truncate ${active ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
+            <span className="text-[11px] text-[#6e6e6e]">Shiprocket Express</span>
+          </div>
+          {checkingShipping ? (
+            <div className="flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white px-3.5 py-3 text-[12.5px] text-[#6e6e6e]">
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0e0e0e] border-t-transparent animate-spin" />
+              <span>Checking pincode rates…</span>
+            </div>
+          ) : shippingCheckError ? (
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12.5px] text-red-800">
+              {shippingCheckError}
+            </div>
+          ) : shippingOptions.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-black/[0.14] bg-white px-3.5 py-3 text-[12.5px] text-[#6e6e6e]">
+              {pincodeValid ? 'Verifying delivery rates…' : 'Enter a valid 6-digit pincode above to unlock live delivery rates.'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {shippingOptions.map((opt) => {
+                const active = shippingMethod === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setShippingMethod(opt.id)}
+                    className={`text-left px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                      active
+                        ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
+                        : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[13px] font-semibold block truncate">
+                        {opt.id === 'express' ? 'Express Air Dispatch' : 'Standard Surface'}
+                      </span>
+                      <span className={`text-[11.5px] block truncate ${active ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
                         {opt.eta}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+                    </div>
+                    <span className="text-[12.5px] font-semibold tabular-nums shrink-0">
+                      {opt.fee === 0 ? 'Free' : money(opt.fee)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
-          {/* Payment Method */}
-          <section className="flex flex-col gap-2">
+        {/* 4. Payment Method (Separate Section) */}
+        <section className="pt-3.5 border-t border-black/[0.08] flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0a0a0a]">
               04 · Payment Method
             </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                aria-pressed={paymentMethod === 'prepaid'}
-                onClick={() => setPaymentMethod('prepaid')}
-                className={`text-left px-3 py-2 rounded-xl border transition-all flex flex-col justify-between gap-0.5 cursor-pointer ${
-                  paymentMethod === 'prepaid'
-                    ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
-                    : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[12.5px] font-semibold">Pay Online</span>
-                  <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${
-                    paymentMethod === 'prepaid' ? 'bg-white/15 text-white' : 'bg-emerald-50 text-emerald-700'
-                  }`}>
-                    Free
-                  </span>
-                </div>
-                <span className={`text-[11px] truncate ${paymentMethod === 'prepaid' ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
-                  {checkoutEnabled ? 'Razorpay UPI / Cards' : 'Unavailable'}
+            <span className="text-[11px] text-[#6e6e6e]">UPI · Cards · COD</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              aria-pressed={paymentMethod === 'prepaid'}
+              onClick={() => setPaymentMethod('prepaid')}
+              className={`text-left px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                paymentMethod === 'prepaid'
+                  ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
+                  : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
+              }`}
+            >
+              <div className="min-w-0">
+                <span className="text-[13px] font-semibold block">Pay Online</span>
+                <span className={`text-[11.5px] block truncate ${paymentMethod === 'prepaid' ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
+                  {checkoutEnabled ? 'Razorpay UPI / Cards / Netbanking' : 'Gateway unavailable'}
                 </span>
-              </button>
+              </div>
+              <span className={`text-[10.5px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
+                paymentMethod === 'prepaid' ? 'bg-white/15 text-white' : 'bg-emerald-50 text-emerald-700'
+              }`}>
+                Free
+              </span>
+            </button>
 
-              <button
-                type="button"
-                disabled={!codAvailable}
-                aria-pressed={paymentMethod === 'cod'}
-                onClick={() => setPaymentMethod('cod')}
-                className={`text-left px-3 py-2 rounded-xl border transition-all flex flex-col justify-between gap-0.5 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
-                  paymentMethod === 'cod'
-                    ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
-                    : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[12.5px] font-semibold">Cash / COD</span>
-                  <span className="text-[11px] font-semibold tabular-nums">
-                    {codAvailable ? `+${money(codFeeOption)}` : '—'}
-                  </span>
-                </div>
-                <span className={`text-[11px] truncate ${paymentMethod === 'cod' ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
-                  {codAvailable ? 'Pay on delivery' : 'PIN ineligible'}
+            <button
+              type="button"
+              disabled={!codAvailable}
+              aria-pressed={paymentMethod === 'cod'}
+              onClick={() => setPaymentMethod('cod')}
+              className={`text-left px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                paymentMethod === 'cod'
+                  ? 'bg-[#0e0e0e] text-white border-[#0e0e0e]'
+                  : 'bg-white text-[#0a0a0a] border-black/[0.12] hover:border-[#0a0a0a]'
+              }`}
+            >
+              <div className="min-w-0">
+                <span className="text-[13px] font-semibold block">Cash on Delivery</span>
+                <span className={`text-[11.5px] block truncate ${paymentMethod === 'cod' ? 'text-white/65' : 'text-[#6e6e6e]'}`}>
+                  {codAvailable ? 'Pay at your doorstep' : 'Unavailable for this PIN'}
                 </span>
-              </button>
-            </div>
-          </section>
-        </div>
+              </div>
+              <span className="text-[12px] font-semibold tabular-nums shrink-0">
+                {codAvailable ? `+${money(codFeeOption)}` : '—'}
+              </span>
+            </button>
+          </div>
+        </section>
       </div>
     </form>
   );

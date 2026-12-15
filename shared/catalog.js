@@ -880,5 +880,101 @@ export const products = [
       "XL": 0,
       "XXL": 0
     }
+  },
+  {
+    "slug": "real-madrid-24-25-home-shorts",
+    "name": "Real Madrid 24/25 Home Shorts",
+    "team": "Real Madrid",
+    "category": "club",
+    "productType": "shorts",
+    "tag": "LOS BLANCOS",
+    "image": "/images/gear/real-madrid-shorts.jpg",
+    "quality": "First copy + shorts",
+    "price": 89900,
+    "stock": { "S": 6, "M": 8, "L": 6, "XL": 4, "XXL": 2 }
+  },
+  {
+    "slug": "barcelona-24-25-mamba-shorts",
+    "name": "FC Barcelona 24/25 Mamba Shorts",
+    "team": "Barcelona",
+    "category": "club",
+    "productType": "shorts",
+    "tag": "MAMBA ED.",
+    "image": "/images/gear/barcelona-shorts.jpg",
+    "quality": "First copy + shorts",
+    "price": 89900,
+    "stock": { "S": 4, "M": 6, "L": 5, "XL": 3, "XXL": 1 }
+  },
+  {
+    "slug": "arsenal-24-25-away-shorts",
+    "name": "Arsenal 24/25 Away Shorts",
+    "team": "Arsenal",
+    "category": "club",
+    "productType": "shorts",
+    "tag": "LABRUM ED.",
+    "image": "/images/gear/arsenal-shorts.jpg",
+    "quality": "First copy + shorts",
+    "price": 84900,
+    "stock": { "S": 5, "M": 7, "L": 5, "XL": 2, "XXL": 1 }
+  },
+  {
+    "slug": "liverpool-24-25-home-shorts",
+    "name": "Liverpool 24/25 Home Shorts",
+    "team": "Liverpool",
+    "category": "club",
+    "productType": "shorts",
+    "tag": "YNWA ED.",
+    "image": "/images/gear/liverpool-shorts.jpg",
+    "quality": "First copy + shorts",
+    "price": 84900,
+    "stock": { "S": 4, "M": 5, "L": 4, "XL": 3, "XXL": 0 }
+  },
+  {
+    "slug": "real-madrid-woven-track-pants",
+    "name": "Real Madrid Woven Track Pants",
+    "team": "Real Madrid",
+    "category": "club",
+    "productType": "track-pants",
+    "tag": "ARCHIVE PRO",
+    "image": "/images/gear/real-madrid-originals-pants.jpg",
+    "quality": "Player version",
+    "price": 189900,
+    "stock": { "S": 3, "M": 4, "L": 5, "XL": 2, "XXL": 1 }
+  },
+  {
+    "slug": "barcelona-mamba-strike-pants",
+    "name": "FC Barcelona Mamba Training Pant",
+    "team": "Barcelona",
+    "category": "club",
+    "productType": "track-pants",
+    "tag": "MAMBA ED.",
+    "image": "/images/gear/barcelona-mamba-pants.png",
+    "quality": "Player version",
+    "price": 194900,
+    "stock": { "S": 3, "M": 5, "L": 4, "XL": 2, "XXL": 1 }
+  },
+  {
+    "slug": "arsenal-heritage-track-pants",
+    "name": "Arsenal Heritage Track Pants",
+    "team": "Arsenal",
+    "category": "club",
+    "productType": "track-pants",
+    "tag": "GUNNERS",
+    "image": "/images/gear/arsenal-tiro-pants.jpg",
+    "quality": "First copy + shorts",
+    "price": 179900,
+    "stock": { "S": 5, "M": 7, "L": 4, "XL": 3, "XXL": 0 }
+  },
+  {
+    "slug": "liverpool-pinstripe-track-pants",
+    "name": "Liverpool Pinstripe Track Pants",
+    "team": "Liverpool",
+    "category": "club",
+    "productType": "track-pants",
+    "tag": "ANFIELD PRO",
+    "image": "/images/gear/liverpool-training-pants.jpg",
+    "quality": "Player version",
+    "price": 184900,
+    "stock": { "S": 4, "M": 6, "L": 5, "XL": 2, "XXL": 1 }
   }
 ];
