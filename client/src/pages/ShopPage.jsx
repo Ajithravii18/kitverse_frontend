@@ -239,10 +239,7 @@ export default function ShopPage() {
     return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.name.localeCompare(b.name);
   });
 
-  const orderedProducts =
-    productType === 'all'
-      ? productTypes.flatMap((t) => sortedProducts.filter((p) => resolveProductType(p) === t))
-      : sortedProducts;
+  const orderedProducts = sortedProducts;
 
   const totalPages = Math.max(1, Math.ceil(orderedProducts.length / pageSize));
   const safePage = Math.min(requestedPage, totalPages);
@@ -666,30 +663,38 @@ export default function ShopPage() {
               </button>
             </div>
           ) : (
-            <div className="flex flex-col gap-12">
-              {categorySections.map((section, sIdx) => (
-                <section key={section.type} aria-label={section.label} className="flex flex-col gap-5">
-                  <div className="flex items-end justify-between gap-4 border-b border-black/[0.08] pb-3">
-                    <div>
-                      <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.06em] text-[#6e6e6e]">
-                        {String(sIdx + 1).padStart(2, '0')} — Category
+            <div className="flex flex-col gap-8">
+              {productType === 'all' ? (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 xl:grid-cols-4">
+                  {paginatedProducts.map((product, idx) => (
+                    <ProductCard key={product.slug} p={product} pIdx={idx} onOpen={setSelectedProduct} />
+                  ))}
+                </div>
+              ) : (
+                categorySections.map((section, sIdx) => (
+                  <section key={section.type} aria-label={section.label} className="flex flex-col gap-5">
+                    <div className="flex items-end justify-between gap-4 border-b border-black/[0.08] pb-3">
+                      <div>
+                        <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.06em] text-[#6e6e6e]">
+                          {String(sIdx + 1).padStart(2, '0')} — Category
+                        </span>
+                        <h2 className="font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-[#0a0a0a] sm:text-[34px]">
+                          {section.label}
+                        </h2>
+                      </div>
+                      <span className="text-[12px] tabular-nums text-[#6e6e6e]">
+                        {section.items.length} {section.items.length === 1 ? 'piece' : 'pieces'}
                       </span>
-                      <h2 className="font-display text-[28px] font-medium leading-none tracking-[-0.03em] text-[#0a0a0a] sm:text-[34px]">
-                        {section.label}
-                      </h2>
                     </div>
-                    <span className="text-[12px] tabular-nums text-[#6e6e6e]">
-                      {section.items.length} {section.items.length === 1 ? 'piece' : 'pieces'}
-                    </span>
-                  </div>
 
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 xl:grid-cols-4">
-                    {section.items.map((product, idx) => (
-                      <ProductCard key={product.slug} p={product} pIdx={idx} onOpen={setSelectedProduct} />
-                    ))}
-                  </div>
-                </section>
-              ))}
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 xl:grid-cols-4">
+                      {section.items.map((product, idx) => (
+                        <ProductCard key={product.slug} p={product} pIdx={idx} onOpen={setSelectedProduct} />
+                      ))}
+                    </div>
+                  </section>
+                ))
+              )}
 
               <ShopPagination
                 page={safePage}
