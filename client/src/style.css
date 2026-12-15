@@ -1,0 +1,472 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;*{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0}html{scroll-behavior:auto;scroll-padding-top:85px}body{background:var(--kv-paper);color:var(--kv-ink);font-family:var(--font-sans)}#smooth-content{min-height:100vh;width:100%}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--kv-ink,#111111);outline-offset:3px}
+.kv-dark-surface button:focus-visible,.kv-dark-surface a:focus-visible,.kv-dark-surface input:focus-visible,footer button:focus-visible,footer a:focus-visible,footer input:focus-visible{outline:2px solid var(--kv-bone);outline-offset:3px}
+
+/* Mobile storefront base rules (reset at 768px+) */
+.hero-nav-mobile-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hero-nav-mobile-panel > a:first-child {
+  display: flex;
+}
+[data-purpose="hero-editorial"] {
+  height: calc(100svh - 96px);
+  min-height: 0;
+}
+[data-purpose="hero-editorial"] .hero-model-stage img {
+  max-height: 50svh;
+  width: min(100%, 360px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+#choose-by-team .kv-team-card {
+  min-height: 128px;
+}
+
+@media (min-width: 768px) {
+  [data-purpose="hero-editorial"] {
+    height: calc(100dvh - 96px);
+    min-height: 540px;
+  }
+  [data-purpose="hero-editorial"] .hero-model-stage img {
+    max-height: 70vh;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-purpose="hero-editorial"] .hero-model-stage img {
+    max-height: 73vh;
+  }
+}
+/* Touch targets and readable controls on small screens. */
+.chips button,.sort select,nav,.text-link{font-size:14px}.bag,.chips button,.quantity button{min-height:44px}.quantity button{min-width:44px}.product .type{font-size:12px}@media (min-width: 768px){.product h3{font-size:15px}}
+/* Sticky navigation with always-visible club and country collections. */
+html{scroll-padding-top:80px}.desktop-nav .current:after{content:'';position:absolute;height:3px;background:var(--color-primary);bottom:18px;left:0;right:0}.site-header .bag{margin-left:auto;gap:9px;min-height:44px}.filters{margin-top:18px}.quantity button:disabled{opacity:.35;cursor:not-allowed}
+@media (min-width: 1024px) { .mobile-collections .current { border-bottom-color: var(--color-primary); color: var(--ink); font-weight: 700; } }
+@media (min-width: 768px) {
+  /* Nav */
+  .site-header .bag { gap: 6px; }
+  /* Shop filter / search */
+  .shop-tools .sort { margin-left: auto; }
+  .filters { margin-top: 10px; }
+  /* Shop section */
+  .shop { padding: 36px 4% 60px; }
+  /* Quality */
+  .quality { grid-template-columns: 1fr; gap: 24px; padding: 40px 5%; }
+  .quality h2 { font-size: 40px; }
+  /* Closing */
+  /* Chips */
+  /* hero h1 fallback */
+  
+}
+@media (min-width: 768px) {
+  /* Quality grid 1-col */
+  /* Closing */
+  /* Footer */
+  /* Section heading tight */
+  /* Dialog */
+  /* Toast */
+}
+
+/* ── SHOP BY TEAM CAROUSEL SECTION ── */
+
+/* Hover & Active / Selected states */
+.team-item:hover .team-circle-stage,
+.team-item.active .team-circle-stage {
+  border-color: var(--ink);
+  border-width: 2px;
+  box-shadow: 0 10px 28px rgba(24, 26, 22, 0.16);
+  transform: translateY(-4px);
+}
+
+.team-item:hover .team-crest-img,
+.team-item.active .team-crest-img {
+  transform: scale(1.1);
+}
+
+.team-item.active .team-item-label,
+.team-item:hover .team-item-label {
+  color: #000000;
+  font-weight: 900;
+  
+}
+
+/* ── Quality Tier Cards (Know Your Kit) ── */
+
+/* ── HERO IMPROVEMENTS ── */
+/* ── REDESIGNED HERO SHOWCASE STAGE ── */
+
+/* Stage Top Bar */
+
+/* Central Showcase Stage */
+.hero-stage:hover .hero-kit-slide.active .hero-kit-img {
+  transform: scale(1.05) translateY(-5px);
+}
+
+/* Stage Nav Arrows */
+
+/* Floating Bento Spec Card */
+
+/* Interactive Thumbnails Rail */
+.hero-thumb-item.active {
+  border-color: var(--ink);
+  background: #fff;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.16);
+}
+
+/* Vertical Brand Ribbon */
+@media (min-width: 768px) {
+  /* Hero layout – copy on top, stage below, no gap */
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+
+  /* Trust bar – always 1 row, compact */
+
+  /* CTA buttons */
+
+  /* Hero stage – fills remaining viewport height but not too tall */
+
+  /* Arrows always visible on touch */
+
+  /* Spec card – full-width strip at bottom */
+
+  /* Thumbnail rail – top-right, compact */
+
+  /* Kit image padding – bottom room for spec card strip (~52px) */
+
+  /* Status bar */
+}
+
+/* ── FOOTER ── */
+.site-footer { background: var(--ink); color: white; }
+
+/* ── HERO ENTRANCE ANIMATIONS ── */
+
+/* Each hero-copy child lands in sequence */
+
+/* Hero stage slides in from the right */
+
+/* Badges and overlays fade in smoothly */
+
+/* Respect reduced motion */
+
+/* ── PRODUCT DETAIL MODAL: 4-IMAGE GALLERY & FLIPKART HOVER ZOOM ── */
+
+/* Left: Gallery Column */
+
+/* Flipkart-style Zoom Stage */
+
+/* Lens Highlight Box (Cursor Follower) */
+
+/* Status Hint Pill */
+.detail-zoom-hint.zoomed {
+  background: rgba(24, 26, 22, 0.96);
+  border: 1px solid var(--lime);
+  color: var(--lime);
+}
+
+/* 4 Image Thumbnails Rail */
+.detail-thumb-btn.active {
+  background: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.detail-thumb-btn.active .thumb-label {
+  color: var(--ink);
+}
+
+/* Right: Detail Info Column */
+
+/* Specification Card */
+
+/* Size Selector & Form */
+.size-chip:hover:not(:disabled):not(.active) {
+  border-color: var(--ink);
+  background: #f9faf7;
+}
+.size-chip.active {
+  background: var(--lime);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.size-chip.out {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: #f1f1f1;
+}
+
+/* Modal Responsive */
+@media (min-width: 768px) { /* hide spec card on mobile to save space */
+}
+
+/* Interaction fixes shared by product, bag and information dialogs. */
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none; transition: none; scroll-behavior: auto; }
+}
+
+/* Dark Mode Section Overrides */
+
+/* Loading Skeleton & Animations */
+
+/* ── MARQUEE TICKER ── */
+.ticker {
+  background: var(--lime);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1.5px solid rgba(24,26,22,0.1);
+  border-bottom: 1.5px solid rgba(24,26,22,0.1);
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* -------------------------------------------
+   SCROLL REVEAL � base states
+------------------------------------------- */
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------
+   PAGE LOAD � initial skeleton
+------------------------------------------- */
+
+/* -------------------------------------------
+   PAGE LOADING OVERLAY
+------------------------------------------- */
+
+/* -------------------------------------------
+   MICRO INTERACTIONS
+------------------------------------------- */
+
+/* -------------------------------------------
+   ANNOUNCEMENT BAR � slide in
+------------------------------------------- */
+
+/* -------------------------------------------
+   HEADER � fade + slide in
+------------------------------------------- */
+@keyframes headerReveal {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------------------------------
+   TOAST � slide up
+------------------------------------------- */
+
+/* -------------------------------------------
+   MOBILE-COLLECTIONS BAR � fade in
+------------------------------------------- */
+
+/* -------------------------------------------
+   DIALOG � scale in from center
+------------------------------------------- */
+
+.mobile-collections::-webkit-scrollbar, .filters::-webkit-scrollbar, .qualities::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+.mobile-collections, .filters, .qualities, .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Base document styles — Tailwind utility classes remain the single source of truth for layout. */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--kv-paper);
+    color: var(--kv-ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overscroll-behavior: none;
+    overflow-x: clip;
+  }
+
+  main > :first-child {
+    margin-top: 0;
+  }
+
+  main > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Scroll Reveal Utilities */
+
+.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger Children */
+
+.stagger-group.is-revealed > *:nth-child(1) { transition-delay: 40ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(3) { transition-delay: 120ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(4) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(5) { transition-delay: 200ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(6) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(7) { transition-delay: 280ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(8) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+.stagger-group.is-revealed > *:nth-child(n+9) { transition-delay: 360ms; opacity: 1; transform: translateY(0); }
+
+/* Home page editorial surfaces: monochrome gradients & refined rounded geometry. */
+.kv-footer{
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 65%),
+    linear-gradient(180deg, #0a0a0c 0%, #000000 100%);
+}
+@media(prefers-reduced-motion:reduce){
+  #about-kitverse video,#shop-by-category img{transition:none;}
+}
+
+/* Mobile-first hero & footer framing (reset to desktop concept at 768px+) */
+.hero-editorial-meta,
+.hero-bottom-controls {
+  display: none;
+}
+
+.hero-mobile-support {
+  display: flex;
+  top: 72px;
+  gap: 10px;
+  padding-inline: 20px;
+}
+
+.hero-mobile-support p {
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hero-title-back-layer {
+  top: clamp(11.75rem, 35%, 14.5rem);
+  z-index: 0;
+}
+
+.hero-title-outline-layer {
+  display: none;
+  top: clamp(11.75rem, 35%, 14.5rem);
+  z-index: 20;
+}
+
+.hero-title-back-layer .giant-hero-title,
+.hero-title-outline-layer .giant-hero-title {
+  font-size: clamp(2.35rem, 15.5vw, 5.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  padding-inline: 0;
+}
+
+.hero-title-outline-layer .stroked-hero-title {
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.8);
+}
+
+@media (min-width: 768px) {
+  .hero-editorial-meta,
+  .hero-bottom-controls {
+    display: block;
+  }
+
+  .hero-mobile-support {
+    display: none;
+  }
+
+  .hero-title-back-layer,
+  .hero-title-outline-layer {
+    top: 62%;
+  }
+
+  .hero-title-outline-layer {
+    display: flex;
+  }
+
+  .hero-title-back-layer .giant-hero-title,
+  .hero-title-outline-layer .giant-hero-title {
+    font-size: clamp(3.2rem, 17.5vw, 17rem);
+    letter-spacing: -0.045em;
+  }
+
+  .hero-title-outline-layer .stroked-hero-title {
+    -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.94);
+  }
+}
+
+/* Mobile-first accordion & density rules (reset at 768px+) */
+#shop-by-category .kv-focus-card:nth-of-type(n + 5),
+#featured-kits .grid > article:nth-of-type(n + 3),
+#new-season-prototypes .grid > article:nth-of-type(n + 3),
+#match-shorts .grid > article:nth-of-type(n + 3),
+#track-pants .grid > article:nth-of-type(n + 3) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #shop-by-category .kv-focus-card:nth-of-type(n + 5),
+  #featured-kits .grid > article:nth-of-type(n + 3),
+  #new-season-prototypes .grid > article:nth-of-type(n + 3),
+  #match-shorts .grid > article:nth-of-type(n + 3),
+  #track-pants .grid > article:nth-of-type(n + 3) {
+    display: flex;
+  }
+}
+
+.kv-footer-summary,
+.footer-link-group > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.kv-footer-summary::-webkit-details-marker,
+.footer-link-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.kv-footer-summary > span,
+.footer-link-group > summary > span {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.kv-footer-links[open] > .kv-footer-summary > span,
+.footer-link-group[open] > summary > span {
+  transform: rotate(45deg);
+}
+
+@media (min-width: 768px) {
+  .kv-footer-summary,
+  .footer-link-group > summary {
+    display: block;
+    min-height: 0;
+    cursor: default;
+  }
+
+  .kv-footer-summary > span,
+  .footer-link-group > summary > span {
+    display: none;
+  }
+}
