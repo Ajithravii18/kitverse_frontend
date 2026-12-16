@@ -114,71 +114,61 @@ export default function SignUp() {
   };
 
   return (
-    <div className="mrw-page min-h-screen bg-[#f5f5f5] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-white text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#f5f5f5]">
-        <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_12px_36px_-18px_rgba(10,10,10,0.12)] overflow-hidden">
-          {/* Editorial Black Panel */}
-          <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-9 border-r border-white/10">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100dvh-66px)]">
+        {/* Left Visual Canvas — Studio Jersey Backdrop */}
+        <section className="relative lg:col-span-6 min-h-[210px] sm:min-h-[260px] lg:min-h-full bg-[#0e0e0e] overflow-hidden flex flex-col justify-end p-6 sm:p-10 lg:p-14">
+          <img
+            src="/images/hero/real-madrid-26-27-hanger.jpg"
+            alt="Archival matchday jersey on studio hanger"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/90 via-[#0e0e0e]/35 to-[#0e0e0e]/25"
+          />
 
-            <div className="relative z-10">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] uppercase tracking-[0.08em] text-white/80 font-medium">
-                Member Registration
-              </span>
-              <h2 className="font-display text-[34px] font-medium tracking-[-0.03em] leading-[1.02] text-white mt-5">
-                Join the archive community.
-              </h2>
-              <p className="text-[13.5px] text-border leading-relaxed mt-3">
-                Create a member profile for express checkout, automated order tracking, and priority access to seasonal drops.
+          <div className="relative z-10 max-w-[440px] text-white">
+            <p className="text-[12.5px] text-white/70 mb-2">
+              Member registration
+            </p>
+            <h2 className="font-display text-[26px] sm:text-[34px] lg:text-[40px] font-medium tracking-[-0.03em] leading-[1.04]">
+              Built for matchday collectors.
+            </h2>
+            <p className="hidden sm:block mt-3 text-[13.5px] text-white/70 leading-relaxed">
+              Create an account for express Razorpay checkout, live courier tracking, and seasonal drops.
+            </p>
+          </div>
+        </section>
+
+        {/* Right Form Surface */}
+        <section className="lg:col-span-6 bg-white flex items-center justify-center px-5 py-8 sm:px-10 lg:px-16">
+          <div className="w-full max-w-[400px]">
+            <div className="mb-6">
+              <h1 className="font-display text-[28px] sm:text-[34px] font-medium tracking-[-0.03em] text-[#0a0a0a] leading-[1.08]">
+                {step === 'register' ? 'Create an account' : 'Verify your email'}
+              </h1>
+              <p className="mt-1.5 text-[13.5px] text-[#6e6e6e]">
+                {step === 'register' ? (
+                  'Enter your details to get started.'
+                ) : (
+                  <>
+                    Enter the 6-digit code sent to <strong className="text-[#0a0a0a]">{email}</strong>.
+                  </>
+                )}
               </p>
             </div>
 
-            <div className="relative z-10 py-6 border-y border-bone/15 flex flex-col gap-3 text-[13px] text-border">
-              <div className="flex items-center justify-between">
-                <span className="text-ink-muted">01</span>
-                <span className="font-medium text-bone">Express Razorpay Checkout</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-ink-muted">02</span>
-                <span className="font-medium text-bone">Live Courier Tracking</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-ink-muted">03</span>
-                <span className="font-medium text-bone">Archive Drop Alerts</span>
-              </div>
-            </div>
-
-            <div className="relative z-10 flex items-center justify-between text-xs uppercase tracking-[0.12em] text-ink-muted">
-              <span>Worldwide Dispatch</span>
-              <span>Est. 2026</span>
-            </div>
-          </div>
-
-          {/* Form Area */}
-          <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-            <div className="mb-6">
-              <span className="text-xs uppercase tracking-[0.14em] text-ink-muted font-semibold">
-                {step === 'register' ? 'Step 01 · Profile' : 'Step 02 · Verification'}
-              </span>
-              <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.04em] text-ink mt-1">
-                {step === 'register' ? 'Create an account' : 'Verify your email'}
-              </h1>
-              {step === 'verify' && (
-                <p className="text-[13px] text-ink-muted mt-1.5">
-                  Enter the 6-digit code sent to <strong className="text-ink">{email}</strong>.
-                </p>
-              )}
-            </div>
-
             {error && (
-              <div role="alert" className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[13px]">
+              <div role="alert" className="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[13px]">
                 {error}
               </div>
             )}
 
             {resendNotice && (
-              <div role="status" className="mb-5 px-4 py-3 rounded-xl bg-stone border border-ink/10 text-ink text-[13px]">
+              <div role="status" className="mb-4 px-4 py-3 rounded-xl bg-[#f7f7f6] border border-black/10 text-[#0a0a0a] text-[13px]">
                 {resendNotice}
               </div>
             )}
@@ -186,45 +176,45 @@ export default function SignUp() {
             {step === 'register' ? (
               <form onSubmit={handleRegister} className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-[0.12em] text-ink-muted font-semibold">Full Name</span>
+                  <span className="text-[12.5px] font-medium text-[#0a0a0a]">Full name</span>
                   <input
                     type="text"
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Alex Mercer"
-                    className="h-11 px-4 rounded-xl bg-paper border border-ink/15 text-[14px] max-md:text-[16px] text-ink placeholder-ink-muted focus:outline-none focus:border-ink transition-colors"
+                    className="h-11 px-3.5 rounded-xl bg-[#f7f7f6] border border-black/10 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-[0.12em] text-ink-muted font-semibold">Email</span>
+                  <span className="text-[12.5px] font-medium text-[#0a0a0a]">Email</span>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="h-11 px-4 rounded-xl bg-paper border border-ink/15 text-[14px] max-md:text-[16px] text-ink placeholder-ink-muted focus:outline-none focus:border-ink transition-colors"
+                    className="h-11 px-3.5 rounded-xl bg-[#f7f7f6] border border-black/10 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-[0.12em] text-ink-muted font-semibold">Password</span>
+                  <span className="text-[12.5px] font-medium text-[#0a0a0a]">Password</span>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
-                      minLength={6}
+                      minLength={8}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Minimum 6 characters"
-                      className="w-full h-11 pl-4 pr-16 rounded-xl bg-paper border border-ink/15 text-[14px] max-md:text-[16px] text-ink placeholder-ink-muted focus:outline-none focus:border-ink transition-colors"
+                      placeholder="At least 8 characters"
+                      className="w-full h-11 pl-3.5 pr-16 rounded-xl bg-[#f7f7f6] border border-black/10 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs uppercase tracking-wider font-semibold text-ink-muted hover:text-ink cursor-pointer px-2 py-1"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
                     >
                       {showPassword ? 'Hide' : 'Show'}
                     </button>
@@ -234,9 +224,9 @@ export default function SignUp() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-11 mt-1 rounded-[54px] bg-ink hover:bg-ink text-bone text-[13px] font-semibold uppercase tracking-[0.08em] transition-all disabled:opacity-40 cursor-pointer"
+                  className="w-full h-11 mt-1 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
                 >
-                  {isLoading ? 'Creating account…' : 'Create Account →'}
+                  {isLoading ? 'Creating account…' : 'Create account'}
                 </button>
               </form>
             ) : (
@@ -253,7 +243,7 @@ export default function SignUp() {
                       onChange={(e) => handleOtpChange(idx, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                       aria-label={`Digit ${idx + 1}`}
-                      className="h-13 rounded-xl border border-ink/20 bg-stone text-center text-[20px] font-semibold tabular-nums text-ink focus:bg-paper focus:border-ink focus:outline-none transition-colors"
+                      className="h-12 rounded-xl border border-black/15 bg-[#f7f7f6] text-center text-[20px] font-semibold tabular-nums text-[#0a0a0a] focus:bg-white focus:border-[#0a0a0a] focus:outline-none transition-colors"
                     />
                   ))}
                 </div>
@@ -261,24 +251,24 @@ export default function SignUp() {
                 <button
                   type="submit"
                   disabled={isLoading || otp.length < 6}
-                  className="w-full h-11 rounded-[54px] bg-ink hover:bg-ink text-bone text-[13px] font-semibold uppercase tracking-[0.08em] transition-all disabled:opacity-40 cursor-pointer"
+                  className="w-full h-11 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
                 >
-                  {isLoading ? 'Verifying…' : 'Verify & Continue →'}
+                  {isLoading ? 'Verifying…' : 'Verify and continue'}
                 </button>
 
-                <div className="flex items-center justify-between text-[13px] text-ink-muted">
+                <div className="flex items-center justify-between text-[13px] text-[#6e6e6e]">
                   <button
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isLoading}
-                    className="font-semibold text-ink underline underline-offset-4 hover:text-ink-muted cursor-pointer"
+                    className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00] cursor-pointer"
                   >
                     Resend code
                   </button>
                   <button
                     type="button"
                     onClick={() => setStep('register')}
-                    className="hover:text-ink cursor-pointer"
+                    className="hover:text-[#0a0a0a] cursor-pointer"
                   >
                     Change email
                   </button>
@@ -286,17 +276,17 @@ export default function SignUp() {
               </form>
             )}
 
-            <div className="mt-6 pt-5 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-ink-muted">
-              <span>Already a member?</span>
+            <div className="mt-7 pt-5 border-t border-black/10 flex items-center justify-between gap-2 text-[13px] text-[#6e6e6e]">
+              <span>Already have an account?</span>
               <Link
                 to={`/login${authQuery}`}
-                className="font-semibold text-ink underline underline-offset-4 hover:text-ink-muted"
+                className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00]"
               >
-                Sign in →
+                Sign in
               </Link>
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />
