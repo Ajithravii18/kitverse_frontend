@@ -285,9 +285,9 @@ export default function SignUp() {
       {/* Right: Clean Full-Height Photo */}
       <div className="hidden lg:block relative bg-[#0e0e0e] overflow-hidden min-h-screen">
         <img
-          src="/images/hero/real-madrid-26-27-hanger.jpg"
-          alt="Kitverse archival jersey"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          src="/images/hero/kitverse-stitch-lookbook.jpg"
+          alt="Kitverse editorial lookbook"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
       </div>
 

@@ -307,9 +307,9 @@ export default function Login() {
       {/* Right: Clean Full-Height Photo */}
       <div className="hidden lg:block relative bg-[#0e0e0e] overflow-hidden min-h-screen">
         <img
-          src="/images/hero/barca-26-27-plinth.jpg"
-          alt="Kitverse archival jersey"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          src="/images/hero/kitverse-stitch-lookbook.jpg"
+          alt="Kitverse editorial lookbook"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
       </div>
 
