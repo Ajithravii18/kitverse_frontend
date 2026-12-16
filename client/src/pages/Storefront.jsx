@@ -329,6 +329,9 @@ export default function Storefront() {
   const [visibleTeamCount, setVisibleTeamCount] = useState(() =>
     window.matchMedia('(max-width: 760px)').matches ? 6 : 12
   );
+  const [isMobileHero, setIsMobileHero] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
 
   const [liveContent, setLiveContent] = useState(() => {
     try {
@@ -347,6 +350,13 @@ export default function Storefront() {
   const heroVideoRef = useRef(null);
   const filmVideoRef = useRef(null);
   const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => setIsMobileHero(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const cartCount = useMemo(
     () => cart.reduce((total, item) => total + (item.qty || 0), 0),
@@ -1018,17 +1028,21 @@ export default function Storefront() {
               />
             ) : (
               <video
+                key={isMobileHero ? 'mobile' : 'desktop'}
                 ref={heroVideoRef}
                 className="mrw-hero-video"
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 poster="/images/hero/heatpress-poster.jpg"
                 aria-hidden="true"
               >
-                <source src="/videos/jersey-heatpress.mp4" type="video/mp4" />
+                <source
+                  src={isMobileHero ? '/videos/jersey-heatpress-mobile.mp4?v=1' : '/videos/jersey-heatpress.mp4?v=3'}
+                  type="video/mp4"
+                />
               </video>
             )}
             <div className="mrw-hero-scrim" aria-hidden="true" />
