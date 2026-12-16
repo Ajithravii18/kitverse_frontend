@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
@@ -21,16 +21,6 @@ export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [otpVals, setOtpVals] = useState(['', '', '', '', '', '']);
-  const [isMobileBg, setIsMobileBg] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const onChange = (e) => setIsMobileBg(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   const handleOtpChange = (index, value) => {
     if (value.length > 1) {
@@ -128,24 +118,7 @@ export default function SignUp() {
       <Navbar />
 
       <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#0d0705]">
-        <div className="mrw-hero-media" aria-hidden="true">
-          <video
-            key={isMobileBg ? 'mobile' : 'desktop'}
-            className="mrw-hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/images/hero/heatpress-poster.jpg"
-          >
-            <source
-              src={isMobileBg ? '/videos/jersey-heatpress-mobile.mp4?v=1' : '/videos/jersey-heatpress.mp4?v=3'}
-              type="video/mp4"
-            />
-          </video>
-          <div className="mrw-hero-scrim" />
-        </div>
+        <div className="mrw-hero-scrim pointer-events-none" aria-hidden="true" />
         <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-white/15 bg-white shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-9 border-r border-white/10">
