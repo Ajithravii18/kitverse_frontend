@@ -332,6 +332,7 @@ export default function Storefront() {
   const [isMobileHero, setIsMobileHero] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
+  const [authenticated, setAuthenticated] = useState(false);
 
   const [liveContent, setLiveContent] = useState(() => {
     try {
@@ -356,6 +357,21 @@ export default function Storefront() {
     const onChange = (e) => setIsMobileHero(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/customer/me')
+      .then((r) => (r.ok ? r.json() : { authenticated: false }))
+      .then((d) => {
+        if (active) setAuthenticated(Boolean(d.authenticated));
+      })
+      .catch(() => {
+        if (active) setAuthenticated(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const cartCount = useMemo(
@@ -914,6 +930,9 @@ export default function Storefront() {
         <button type="button" className="mrw-icon-btn" onClick={() => setIsSearchOpen(true)}>
           Search
         </button>
+        <Link className="mrw-icon-btn mrw-nav-account" to={authenticated ? '/profile' : '/login'}>
+          {authenticated ? 'Profile' : 'Login'}
+        </Link>
         <button type="button" className="mrw-icon-btn" onClick={() => setIsCartOpen(true)}>
           Bag ({cartCount})
         </button>

@@ -12,10 +12,6 @@ export default function Login() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loginMode, setLoginMode] = useState('password');
-  const [otpCode, setOtpCode] = useState('');
-  const [otpStep, setOtpStep] = useState('request');
-  const [otpNotice, setOtpNotice] = useState('');
   const [error, setError] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -67,51 +63,6 @@ export default function Login() {
       if (!res.ok) {
         throw new Error(data.error || 'Login failed. Please verify credentials.');
       }
-      navigate(returnToCheckout ? '/checkout' : '/', {
-        replace: true,
-        state: { signedIn: true, username: data.username },
-      });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleRequestLoginOtp = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError(null);
-    setOtpNotice('');
-    try {
-      const res = await fetch('/api/customer/login-otp/request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not send sign-in code.');
-      setOtpStep('verify');
-      setOtpNotice(data.message || 'If an active account exists for that email, a sign-in code has been sent.');
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleVerifyLoginOtp = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError(null);
-    try {
-      const res = await fetch('/api/customer/login-otp/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, otp: otpCode, rememberMe }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Invalid or expired sign-in code.');
       navigate(returnToCheckout ? '/checkout' : '/', {
         replace: true,
         state: { signedIn: true, username: data.username },
@@ -190,14 +141,14 @@ export default function Login() {
     <div className="mrw-page min-h-screen bg-[#f5f5f3] md:bg-[#0e0e0e] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#f5f5f3] md:bg-[#0e0e0e]">
+      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#0e0e0e]">
         <img
-          src="/images/hero/barca-team-launch.jpg"
+          src="https://images.pexels.com/photos/10183991/pexels-photo-10183991.jpeg"
           alt=""
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50 grayscale contrast-115 scale-105"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-60 contrast-105 scale-105"
         />
-        <div className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/80 via-[#0e0e0e]/60 to-[#0e0e0e]/90" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/75 via-[#0e0e0e]/55 to-[#0e0e0e]/85" />
         <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 md:border-white/15 bg-white shadow-sm md:shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-7 border-r border-white/10">
@@ -257,46 +208,7 @@ export default function Login() {
               </div>
             )}
 
-            {otpNotice && loginMode === 'otp' && (
-              <div role="status" className="mb-3 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[12.5px]">
-                {otpNotice}
-              </div>
-            )}
-
-            {/* Auth Mode Switcher */}
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#f5f5f3] border border-black/[0.06] mb-3.5" role="tablist" aria-label="Sign in method">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginMode === 'password'}
-                onClick={() => {
-                  setLoginMode('password');
-                  setError(null);
-                }}
-                className={`h-8 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
-                  loginMode === 'password' ? 'bg-[#0e0e0e] text-white' : 'text-[#6e6e6e] hover:text-[#0a0a0a]'
-                }`}
-              >
-                Password
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginMode === 'otp'}
-                onClick={() => {
-                  setLoginMode('otp');
-                  setError(null);
-                }}
-                className={`h-8 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
-                  loginMode === 'otp' ? 'bg-[#0e0e0e] text-white' : 'text-[#6e6e6e] hover:text-[#0a0a0a]'
-                }`}
-              >
-                Email OTP
-              </button>
-            </div>
-
-            {loginMode === 'password' ? (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <label className="flex flex-col gap-1">
                   <span className="text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium">Email</span>
                   <input
@@ -360,91 +272,6 @@ export default function Login() {
                   {isLoading ? 'Signing in…' : 'Sign In →'}
                 </button>
               </form>
-            ) : otpStep === 'request' ? (
-              <form onSubmit={handleRequestLoginOtp} className="flex flex-col gap-3">
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium">Email</span>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="h-10 max-md:min-h-[44px] px-3.5 rounded-[10px] bg-[#f5f5f5] border border-transparent text-[13.5px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#6e6e6e] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
-                  />
-                </label>
-
-                <label className="flex items-center gap-2.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 accent-ink cursor-pointer"
-                  />
-                  <span className="text-[13px] text-ink-muted">Keep me signed in on this device</span>
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full h-10 max-md:min-h-[44px] mt-1 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
-                >
-                  {isLoading ? 'Sending code…' : 'Send Sign-In Code →'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleVerifyLoginOtp} className="flex flex-col gap-3">
-                <div className="flex items-center justify-between text-[12px] text-[#6e6e6e]">
-                  <span className="truncate">Code sent to <strong className="text-[#0a0a0a]">{email}</strong></span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOtpStep('request');
-                      setOtpCode('');
-                      setError(null);
-                      setOtpNotice('');
-                    }}
-                    className="shrink-0 font-medium text-[#0a0a0a] underline underline-offset-4 cursor-pointer"
-                  >
-                    Change
-                  </button>
-                </div>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium">6-Digit OTP</span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    pattern="\d{6}"
-                    required
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="••••••"
-                    className="h-10 max-md:min-h-[44px] px-3.5 rounded-[10px] bg-[#f5f5f5] border border-transparent text-[15px] tracking-[0.3em] tabular-nums max-md:text-[16px] text-[#0a0a0a] placeholder-[#6e6e6e] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
-                  />
-                </label>
-
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <button
-                    type="button"
-                    disabled={isLoading}
-                    onClick={handleRequestLoginOtp}
-                    className="text-[12px] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] underline underline-offset-4 cursor-pointer disabled:opacity-40"
-                  >
-                    Resend code
-                  </button>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isLoading || otpCode.length !== 6}
-                  className="w-full h-10 max-md:min-h-[44px] rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
-                >
-                  {isLoading ? 'Verifying…' : 'Verify & Sign In →'}
-                </button>
-              </form>
-            )}
 
             <div className="mt-4 pt-4 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12.5px] text-[#6e6e6e]">
               <span>New to Kitverse?</span>

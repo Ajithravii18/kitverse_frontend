@@ -2020,7 +2020,8 @@
   .mrw-page {
     --mrw-container: calc(100% - 32px);
   }
-  .mrw-nav-links {
+  .mrw-nav-links,
+  .mrw-nav-account {
     display: none;
   }
   .mrw-menu-toggle {

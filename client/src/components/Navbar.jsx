@@ -110,11 +110,11 @@ export default function Navbar() {
 
             {!isProfilePage && (
               <Link
-                to="/profile"
-                aria-label="User Profile"
+                to={authenticated ? '/profile' : '/login'}
+                aria-label={authenticated ? 'User Profile' : 'Sign In'}
                 className="hidden sm:inline-flex h-9 items-center justify-center rounded-full border border-ink/[0.12] bg-white px-4 text-[12.5px] font-medium text-ink hover:bg-[#f5f5f5] transition-colors"
               >
-                Account
+                {authenticated ? 'Profile' : 'Login'}
               </Link>
             )}
 
