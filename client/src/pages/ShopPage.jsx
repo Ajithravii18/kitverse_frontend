@@ -12,8 +12,8 @@ import { gsap, useGSAP, EASE_OUT_EXPO } from '../lib/gsap.js';
 import useReducedMotion from '../hooks/useReducedMotion.js';
 
 const productTypes = ['jersey', 'shorts', 'track-pants', 'collar-tshirt'];
-const DEFAULT_PAGE_SIZE = 12;
-const PAGE_SIZE_OPTIONS = [12, 24, 48];
+const DEFAULT_PAGE_SIZE = 16;
+const PAGE_SIZE_OPTIONS = [16, 32, 48];
 const typeLabels = {
   jersey: 'Jerseys',
   shorts: 'Match Shorts',
