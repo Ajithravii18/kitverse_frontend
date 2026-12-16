@@ -138,7 +138,7 @@ export default function Login() {
   }
 
   return (
-    <div className="mrw-page min-h-screen bg-[#f5f5f3] md:bg-[#0e0e0e] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#0e0e0e] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
       <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#0e0e0e]">
