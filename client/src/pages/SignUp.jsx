@@ -131,10 +131,13 @@ export default function SignUp() {
 
         <div className="w-full max-w-[380px] mx-auto my-auto py-10">
           <div className="mb-7">
-            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a0a0a] leading-tight">
+            <p className="text-[10.5px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium mb-1">
+              {step === 'register' ? 'Member Registration' : 'Email Verification'}
+            </p>
+            <h1 className="font-display text-[28px] sm:text-[32px] font-medium tracking-[-0.03em] text-[#0a0a0a] leading-tight">
               {step === 'register' ? 'Create account' : 'Verify your email'}
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#666666]">
+            <p className="mt-1.5 text-[13.5px] text-[#6e6e6e]">
               {step === 'register' ? (
                 'Register for express checkout and order tracking.'
               ) : (
@@ -146,45 +149,45 @@ export default function SignUp() {
           </div>
 
           {error && (
-            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[13px]">
+            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[13px]">
               {error}
             </div>
           )}
 
           {resendNotice && (
-            <div role="status" className="mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[13px]">
+            <div role="status" className="mb-4 px-3.5 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[13px]">
               {resendNotice}
             </div>
           )}
 
           {step === 'register' ? (
-            <form onSubmit={handleRegister} className="flex flex-col gap-4">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[12.5px] font-medium text-[#171717]">Full name</span>
+            <form onSubmit={handleRegister} className="flex flex-col gap-3.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10.5px] uppercase tracking-[0.07em] text-[#6e6e6e] font-medium">Full Name</span>
                 <input
                   type="text"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Alex Mercer"
-                  className="h-11 px-3.5 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+                  className="w-full h-10 max-md:min-h-[44px] px-3.5 rounded-lg bg-white border border-black/[0.12] text-[13px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[12.5px] font-medium text-[#171717]">Email</span>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10.5px] uppercase tracking-[0.07em] text-[#6e6e6e] font-medium">Email</span>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-11 px-3.5 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+                  className="w-full h-10 max-md:min-h-[44px] px-3.5 rounded-lg bg-white border border-black/[0.12] text-[13px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[12.5px] font-medium text-[#171717]">Password</span>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10.5px] uppercase tracking-[0.07em] text-[#6e6e6e] font-medium">Password</span>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -193,12 +196,12 @@ export default function SignUp() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    className="w-full h-11 pl-3.5 pr-16 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+                    className="w-full h-10 max-md:min-h-[44px] pl-3.5 pr-16 rounded-lg bg-white border border-black/[0.12] text-[13px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#666666] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.06em] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
                   >
                     {showPassword ? 'Hide' : 'Show'}
                   </button>
@@ -208,9 +211,9 @@ export default function SignUp() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 mt-1 rounded-xl bg-[#0a0a0a] hover:bg-[#262626] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
+                className="w-full h-11 mt-1 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
               >
-                {isLoading ? 'Creating account…' : 'Create account'}
+                {isLoading ? 'Creating account…' : 'Create account →'}
               </button>
             </form>
           ) : (
@@ -227,7 +230,7 @@ export default function SignUp() {
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                     aria-label={`Digit ${idx + 1}`}
-                    className="h-12 rounded-xl border border-neutral-200 bg-white text-center text-[19px] font-semibold tabular-nums text-[#0a0a0a] focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 focus:outline-none transition-all"
+                    className="h-12 rounded-lg border border-black/[0.15] bg-white text-center text-[19px] font-semibold tabular-nums text-[#0a0a0a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
                   />
                 ))}
               </div>
@@ -235,17 +238,17 @@ export default function SignUp() {
               <button
                 type="submit"
                 disabled={isLoading || otp.length < 6}
-                className="w-full h-11 rounded-xl bg-[#0a0a0a] hover:bg-[#262626] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
+                className="w-full h-11 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
               >
-                {isLoading ? 'Verifying…' : 'Verify and continue'}
+                {isLoading ? 'Verifying…' : 'Verify and continue →'}
               </button>
 
-              <div className="flex items-center justify-between text-[13px] text-[#666666]">
+              <div className="flex items-center justify-between text-[13px] text-[#6e6e6e]">
                 <button
                   type="button"
                   onClick={handleResendOtp}
                   disabled={isLoading}
-                  className="font-medium text-[#0a0a0a] hover:underline underline-offset-4 cursor-pointer"
+                  className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00] cursor-pointer"
                 >
                   Resend code
                 </button>
@@ -260,15 +263,15 @@ export default function SignUp() {
             </form>
           )}
 
-          <p className="mt-7 text-center text-[13px] text-[#666666]">
-            Already have an account?{' '}
+          <div className="mt-6 pt-5 border-t border-black/10 flex items-center justify-between text-[13px] text-[#6e6e6e]">
+            <span>Already have an account?</span>
             <Link
               to={`/login${authQuery}`}
-              className="font-medium text-[#0a0a0a] hover:underline underline-offset-4"
+              className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00]"
             >
-              Sign in
+              Sign in →
             </Link>
-          </p>
+          </div>
         </div>
 
         <div className="text-[12px] text-[#8a8a8a] flex items-center justify-between">

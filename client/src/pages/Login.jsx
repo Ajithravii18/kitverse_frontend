@@ -201,45 +201,48 @@ export default function Login() {
 
         <div className="w-full max-w-[380px] mx-auto my-auto py-10">
           <div className="mb-7">
-            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a0a0a] leading-tight">
-              Sign in
+            <p className="text-[10.5px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium mb-1">
+              Member Access
+            </p>
+            <h1 className="font-display text-[28px] sm:text-[32px] font-medium tracking-[-0.03em] text-[#0a0a0a] leading-tight">
+              Sign in to Kitverse
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#666666]">
+            <p className="mt-1.5 text-[13.5px] text-[#6e6e6e]">
               {returnToCheckout
-                ? 'Sign in to continue to checkout.'
-                : 'Welcome back. Enter your details below.'}
+                ? 'Sign in to continue to express checkout.'
+                : 'Enter your email and password to continue.'}
             </p>
           </div>
 
           {error && (
-            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[13px]">
+            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[13px]">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <label className="flex flex-col gap-1.5">
-              <span className="text-[12.5px] font-medium text-[#171717]">Email</span>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+            <label className="flex flex-col gap-1">
+              <span className="text-[10.5px] uppercase tracking-[0.07em] text-[#6e6e6e] font-medium">Email</span>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="h-11 px-3.5 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+                className="w-full h-10 max-md:min-h-[44px] px-3.5 rounded-lg bg-white border border-black/[0.12] text-[13px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
               />
             </label>
 
-            <label className="flex flex-col gap-1.5">
+            <label className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-medium text-[#171717]">Password</span>
+                <span className="text-[10.5px] uppercase tracking-[0.07em] text-[#6e6e6e] font-medium">Password</span>
                 <button
                   type="button"
                   onClick={() => {
                     setForgotEmail(email);
                     setShowForgotModal(true);
                   }}
-                  className="text-[12.5px] font-medium text-[#666666] hover:text-[#0a0a0a] transition-colors cursor-pointer"
+                  className="text-[12px] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] underline underline-offset-4 transition-colors cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -251,46 +254,46 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full h-11 pl-3.5 pr-16 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+                  className="w-full h-10 max-md:min-h-[44px] pl-3.5 pr-16 rounded-lg bg-white border border-black/[0.12] text-[13px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:border-[#0a0a0a] focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#666666] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.06em] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
             </label>
 
-            <label className="flex items-center gap-2.5 cursor-pointer select-none">
+            <label className="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#0a0a0a] cursor-pointer"
+                className="w-4 h-4 accent-[#0e0e0e] cursor-pointer"
               />
-              <span className="text-[13px] text-[#525252]">Keep me signed in</span>
+              <span className="text-[13px] text-[#6e6e6e]">Keep me signed in on this device</span>
             </label>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 mt-1 rounded-xl bg-[#0a0a0a] hover:bg-[#262626] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
+              className="w-full h-11 mt-1 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
             >
-              {isLoading ? 'Signing in…' : 'Sign in'}
+              {isLoading ? 'Signing in…' : 'Sign in →'}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-[13px] text-[#666666]">
-            Don&apos;t have an account?{' '}
+          <div className="mt-6 pt-5 border-t border-black/10 flex items-center justify-between text-[13px] text-[#6e6e6e]">
+            <span>New to Kitverse?</span>
             <Link
               to={`/signup${authQuery}`}
-              className="font-medium text-[#0a0a0a] hover:underline underline-offset-4"
+              className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00]"
             >
-              Create account
+              Create account →
             </Link>
-          </p>
+          </div>
         </div>
 
         <div className="text-[12px] text-[#8a8a8a] flex items-center justify-between">
