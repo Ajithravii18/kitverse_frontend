@@ -114,12 +114,11 @@ export default function SignUp() {
   };
 
   return (
-    <div className="mrw-page min-h-screen bg-[#0d0705] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#f5f5f5] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#0d0705]">
-        <div className="mrw-hero-scrim pointer-events-none" aria-hidden="true" />
-        <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-white/15 bg-white shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
+      <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#f5f5f5]">
+        <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_12px_36px_-18px_rgba(10,10,10,0.12)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-9 border-r border-white/10">
 

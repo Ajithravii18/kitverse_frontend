@@ -184,12 +184,11 @@ export default function Login() {
   }
 
   return (
-    <div className="mrw-page min-h-screen bg-[#0d0705] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#f5f5f5] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#0d0705]">
-        <div className="mrw-hero-scrim pointer-events-none" aria-hidden="true" />
-        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-white/15 bg-white shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
+      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#f5f5f5]">
+        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_12px_36px_-18px_rgba(10,10,10,0.12)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-7 border-r border-white/10">
 
