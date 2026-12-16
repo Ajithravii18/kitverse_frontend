@@ -80,6 +80,7 @@ export default function AdminProducts() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
+  const [typeFilter, setTypeFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [qualityFilter, setQualityFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -94,7 +95,7 @@ export default function AdminProducts() {
 
   useEffect(() => {
     setPage(1);
-  }, [searchTerm, categoryFilter, qualityFilter, statusFilter, sortBy]);
+  }, [searchTerm, typeFilter, categoryFilter, qualityFilter, statusFilter, sortBy]);
 
   const filteredProducts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -105,6 +106,7 @@ export default function AdminProducts() {
           (p.name || '').toLowerCase().includes(q) ||
           (p.slug || '').toLowerCase().includes(q) ||
           (p.team || '').toLowerCase().includes(q);
+        const matchesType = typeFilter === 'all' || (p.productType || 'jersey') === typeFilter;
         const matchesCategory = categoryFilter === 'all' || (p.category || 'club') === categoryFilter;
         const matchesQuality = qualityFilter === 'all' || p.quality === qualityFilter;
         const matchesStatus =
@@ -112,7 +114,7 @@ export default function AdminProducts() {
           (statusFilter === 'published' && p.published !== false) ||
           (statusFilter === 'archived' && p.published === false) ||
           (statusFilter === 'featured' && Boolean(p.featured));
-        return matchesSearch && matchesCategory && matchesQuality && matchesStatus;
+        return matchesSearch && matchesType && matchesCategory && matchesQuality && matchesStatus;
       })
       .sort((a, b) => {
         if (sortBy === 'name-asc') return (a.name || '').localeCompare(b.name || '');
@@ -125,7 +127,7 @@ export default function AdminProducts() {
         if (sortBy === 'stock-desc') return stockB - stockA;
         return 0;
       });
-  }, [products, searchTerm, categoryFilter, qualityFilter, statusFilter, sortBy]);
+  }, [products, searchTerm, typeFilter, categoryFilter, qualityFilter, statusFilter, sortBy]);
 
   const pagedProducts = useMemo(
     () => filteredProducts.slice((page - 1) * pageSize, page * pageSize),
@@ -546,6 +548,17 @@ export default function AdminProducts() {
           onChange={(e) => setSearchTerm(e.target.value)}
           className="flex-1 min-w-[220px] h-11 px-4 rounded-full bg-paper border border-ink/15 text-[13px] text-ink focus:border-ink focus:outline-none"
         />
+        <select
+          value={typeFilter}
+          onChange={(e) => setTypeFilter(e.target.value)}
+          aria-label="Filter by product type"
+          className="h-11 px-4 rounded-full bg-paper border border-ink/15 text-[13px] text-ink focus:border-ink focus:outline-none cursor-pointer"
+        >
+          <option value="all">All Types</option>
+          {Object.entries(PRODUCT_TYPE_CONFIG).map(([value, cfg]) => (
+            <option key={value} value={value}>{cfg.label}</option>
+          ))}
+        </select>
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
