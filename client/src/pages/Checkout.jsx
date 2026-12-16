@@ -10,15 +10,32 @@ import CheckoutForm from '../components/checkout/CheckoutForm.jsx';
 import OrderSummary from '../components/checkout/OrderSummary.jsx';
 import Confirmation from '../components/checkout/Confirmation.jsx';
 
+let razorpayScriptPromise = null;
+
 function loadRazorpayScript() {
   if (window.Razorpay) return Promise.resolve();
-  return new Promise((resolve, reject) => {
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+  razorpayScriptPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+    if (existing) {
+      existing.addEventListener('load', resolve, { once: true });
+      existing.addEventListener('error', () => {
+        razorpayScriptPromise = null;
+        reject(new Error('The secure payment window could not be loaded. Please try again.'));
+      }, { once: true });
+      return;
+    }
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
     script.onload = resolve;
-    script.onerror = () => reject(new Error('The secure payment window could not be loaded. Please try again.'));
+    script.onerror = () => {
+      razorpayScriptPromise = null;
+      reject(new Error('The secure payment window could not be loaded. Please try again.'));
+    };
     document.body.appendChild(script);
   });
+  return razorpayScriptPromise;
 }
 
 export default function Checkout() {
@@ -273,8 +290,12 @@ export default function Checkout() {
         }
       },
       modal: { ondismiss: () => setSubmitting(false) },
-      prefill: { name: formData.firstName + ' ' + formData.lastName, email: formData.email, contact: formData.phone },
-      theme: { color: 'var(--kv-ink)' },
+      prefill: {
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        email: formData.email,
+        contact: `+91${String(formData.phone || '').replace(/\D/g, '').slice(-10)}`,
+      },
+      theme: { color: '#0e0e0e' },
     });
     razorpay.on('payment.failed', (event) => {
       setError(event.error?.description || 'Payment failed. You can retry the same order.');
