@@ -184,131 +184,119 @@ export default function Login() {
   }
 
   return (
-    <div className="mrw-page min-h-screen bg-white text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="min-h-screen bg-[#0b0b0c] text-[#0a0a0a] flex flex-col selection:bg-[#0a0a0a] selection:text-white">
       <Navbar />
 
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100dvh-66px)]">
-        {/* Left Visual Canvas — Studio Jersey Backdrop */}
-        <section className="relative lg:col-span-6 min-h-[210px] sm:min-h-[260px] lg:min-h-full bg-[#0e0e0e] overflow-hidden flex flex-col justify-end p-6 sm:p-10 lg:p-14">
-          <img
-            src="/images/hero/barca-26-27-plinth.jpg"
-            alt="Archival matchday jersey on dark plinth"
-            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/90 via-[#0e0e0e]/35 to-[#0e0e0e]/25"
-          />
+      <main className="relative flex-1 flex items-center justify-center px-4 py-10 sm:py-14 overflow-hidden">
+        {/* Subtle studio backdrop */}
+        <img
+          src="/images/hero/barca-team-launch.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-25 grayscale scale-105"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,11,12,0.55)_0%,rgba(11,11,12,0.92)_75%)]"
+        />
 
-          <div className="relative z-10 max-w-[440px] text-white">
-            <p className="text-[12.5px] text-white/70 mb-2">
-              Member access
+        {/* Focused Auth Card */}
+        <div className="relative z-10 w-full max-w-[430px] rounded-2xl bg-white border border-black/5 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.6)] p-7 sm:p-9">
+          <div className="mb-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#737373] mb-1.5">
+              Kitverse Account
             </p>
-            <h2 className="font-display text-[26px] sm:text-[34px] lg:text-[40px] font-medium tracking-[-0.03em] leading-[1.04]">
-              Matchday kits, isolated and inspected.
-            </h2>
-            <p className="hidden sm:block mt-3 text-[13.5px] text-white/70 leading-relaxed">
-              Sign in to manage orders, track dispatches, and check saved delivery addresses.
+            <h1 className="font-display text-[26px] sm:text-[28px] font-semibold tracking-[-0.025em] text-[#0a0a0a] leading-tight">
+              Sign in
+            </h1>
+            <p className="mt-1.5 text-[13.5px] text-[#666666]">
+              {returnToCheckout
+                ? 'Sign in to continue to express checkout.'
+                : 'Access your orders, saved addresses, and drops.'}
             </p>
           </div>
-        </section>
 
-        {/* Right Form Surface */}
-        <section className="lg:col-span-6 bg-white flex items-center justify-center px-5 py-8 sm:px-10 lg:px-16">
-          <div className="w-full max-w-[400px]">
-            <div className="mb-6">
-              <h1 className="font-display text-[28px] sm:text-[34px] font-medium tracking-[-0.03em] text-[#0a0a0a] leading-[1.08]">
-                Sign in to Kitverse
-              </h1>
-              <p className="mt-1.5 text-[13.5px] text-[#6e6e6e]">
-                {returnToCheckout
-                  ? 'Sign in to continue to express checkout.'
-                  : 'Enter your email and password to continue.'}
-              </p>
+          {error && (
+            <div role="alert" className="mb-4 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[13px]">
+              {error}
             </div>
+          )}
 
-            {error && (
-              <div role="alert" className="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[13px]">
-                {error}
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[12.5px] font-medium text-[#171717]">Email address</span>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="h-11 px-3.5 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[12.5px] font-medium text-[#171717]">Password</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForgotEmail(email);
+                    setShowForgotModal(true);
+                  }}
+                  className="text-[12px] font-medium text-[#666666] hover:text-[#0a0a0a] transition-colors cursor-pointer"
+                >
+                  Forgot password?
+                </button>
               </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[12.5px] font-medium text-[#0a0a0a]">Email</span>
+              <div className="relative">
                 <input
-                  type="email"
+                  type={showPassword ? 'text' : 'password'}
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="h-11 px-3.5 rounded-xl bg-[#f7f7f6] border border-black/10 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full h-11 pl-3.5 pr-16 rounded-xl bg-white border border-neutral-200 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-neutral-400 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a]/10 transition-all"
                 />
-              </label>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#666666] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+            </label>
 
-              <label className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-medium text-[#0a0a0a]">Password</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForgotEmail(email);
-                      setShowForgotModal(true);
-                    }}
-                    className="text-[12.5px] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] underline underline-offset-4 cursor-pointer"
-                  >
-                    Forgot password?
-                  </button>
-                </div>
-                <div className="relative">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full h-11 pl-3.5 pr-16 rounded-xl bg-[#f7f7f6] border border-black/10 text-[14px] max-md:text-[16px] text-[#0a0a0a] placeholder-[#8a8a8a] focus:bg-white focus:outline-none focus:border-[#0a0a0a] transition-colors"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#6e6e6e] hover:text-[#0a0a0a] cursor-pointer px-2 py-1"
-                  >
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
-                </div>
-              </label>
+            <label className="flex items-center gap-2.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="w-4 h-4 rounded accent-[#0a0a0a] cursor-pointer"
+              />
+              <span className="text-[13px] text-[#525252]">Keep me signed in on this device</span>
+            </label>
 
-              <label className="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 accent-[#0e0e0e] cursor-pointer"
-                />
-                <span className="text-[13px] text-[#6e6e6e]">Keep me signed in on this device</span>
-              </label>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full h-11 mt-1 rounded-xl bg-[#0a0a0a] hover:bg-[#262626] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
+            >
+              {isLoading ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
 
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full h-11 mt-1 rounded-full bg-[#0e0e0e] hover:bg-[#e83a00] text-white text-[13.5px] font-medium transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                {isLoading ? 'Signing in…' : 'Sign in'}
-              </button>
-            </form>
-
-            <div className="mt-7 pt-5 border-t border-black/10 flex items-center justify-between gap-2 text-[13px] text-[#6e6e6e]">
-              <span>New to Kitverse?</span>
-              <Link
-                to={`/signup${authQuery}`}
-                className="font-medium text-[#0a0a0a] underline underline-offset-4 hover:text-[#e83a00]"
-              >
-                Create an account
-              </Link>
-            </div>
+          <div className="mt-6 pt-5 border-t border-neutral-100 flex items-center justify-between text-[13px] text-[#666666]">
+            <span>New to Kitverse?</span>
+            <Link
+              to={`/signup${authQuery}`}
+              className="font-medium text-[#0a0a0a] hover:underline underline-offset-4"
+            >
+              Create account
+            </Link>
           </div>
-        </section>
+        </div>
       </main>
 
       <Footer />
