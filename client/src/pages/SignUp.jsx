@@ -114,18 +114,20 @@ export default function SignUp() {
   };
 
   return (
-    <div className="mrw-page min-h-screen bg-[#0e0e0e] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#f5f5f3] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#0e0e0e]">
-        <img
-          src="https://images.pexels.com/photos/10183991/pexels-photo-10183991.jpeg"
-          alt=""
+      <main className="min-h-[calc(100dvh-66px)] relative flex items-center justify-center py-6 md:py-8 px-4 sm:px-6 overflow-hidden bg-[#f5f5f3]">
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-60 contrast-105 scale-105"
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(10,10,10,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.045) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/75 via-[#0e0e0e]/55 to-[#0e0e0e]/85" />
-        <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-white/15 bg-white shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
+        <div className="relative z-10 w-full max-w-[920px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_20px_60px_-24px_rgba(10,10,10,0.14)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-9 border-r border-white/10">
 

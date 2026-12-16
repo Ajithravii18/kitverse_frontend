@@ -21,7 +21,9 @@ export default function Login() {
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotOtp, setForgotOtp] = useState('');
+  const [forgotOtpVals, setForgotOtpVals] = useState(['', '', '', '', '', '']);
   const [forgotNewPassword, setForgotNewPassword] = useState('');
+  const [forgotConfirmPassword, setForgotConfirmPassword] = useState('');
   const [forgotStep, setForgotStep] = useState(1);
   const [forgotError, setForgotError] = useState('');
   const [forgotSuccess, setForgotSuccess] = useState('');
@@ -94,10 +96,52 @@ export default function Login() {
     }
   };
 
+  const handleForgotOtpChange = (index, value) => {
+    if (value.length > 1) {
+      const pasted = value.replace(/\D/g, '').slice(0, 6).split('');
+      const newVals = [...forgotOtpVals];
+      pasted.forEach((char, i) => {
+        if (index + i < 6) newVals[index + i] = char;
+      });
+      setForgotOtpVals(newVals);
+      setForgotOtp(newVals.join(''));
+      const nextId = Math.min(5, index + pasted.length);
+      document.getElementById(`forgot-otp-${nextId}`)?.focus();
+      return;
+    }
+
+    const newVals = [...forgotOtpVals];
+    newVals[index] = value.replace(/\D/g, '');
+    setForgotOtpVals(newVals);
+    setForgotOtp(newVals.join(''));
+
+    if (newVals[index] && index < 5) {
+      document.getElementById(`forgot-otp-${index + 1}`)?.focus();
+    }
+  };
+
+  const handleForgotOtpKeyDown = (index, e) => {
+    if (e.key === 'Backspace' && !forgotOtpVals[index] && index > 0) {
+      document.getElementById(`forgot-otp-${index - 1}`)?.focus();
+    }
+  };
+
   const handleResetPassword = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
     setForgotError('');
+    if (forgotOtp.length !== 6) {
+      setForgotError('Enter the 6-digit verification code.');
+      return;
+    }
+    if (forgotNewPassword.length < 8) {
+      setForgotError('Password must be at least 8 characters.');
+      return;
+    }
+    if (forgotNewPassword !== forgotConfirmPassword) {
+      setForgotError('Passwords do not match.');
+      return;
+    }
+    setIsLoading(true);
     try {
       const res = await fetch('/api/customer/reset-password', {
         method: 'POST',
@@ -116,7 +160,9 @@ export default function Login() {
         setForgotStep(1);
         setForgotEmail('');
         setForgotOtp('');
+        setForgotOtpVals(['', '', '', '', '', '']);
         setForgotNewPassword('');
+        setForgotConfirmPassword('');
         setForgotSuccess('');
       }, 1800);
     } catch (err) {
@@ -138,18 +184,20 @@ export default function Login() {
   }
 
   return (
-    <div className="mrw-page min-h-screen bg-[#0e0e0e] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#f5f5f3] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#0e0e0e]">
-        <img
-          src="https://images.pexels.com/photos/10183991/pexels-photo-10183991.jpeg"
-          alt=""
+      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#f5f5f3]">
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-60 contrast-105 scale-105"
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(10,10,10,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.045) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/75 via-[#0e0e0e]/55 to-[#0e0e0e]/85" />
-        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 md:border-white/15 bg-white shadow-sm md:shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
+        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_20px_60px_-24px_rgba(10,10,10,0.14)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-7 border-r border-white/10">
 
@@ -331,26 +379,62 @@ export default function Login() {
             </form>
           ) : (
             <form onSubmit={handleResetPassword} className="flex flex-col gap-4">
-              <input
-                type="text"
-                required
-                value={forgotOtp}
-                onChange={(e) => setForgotOtp(e.target.value)}
-                placeholder="6-digit code"
-                className="h-11 px-4 rounded-xl border border-ink/15 text-[14px] tabular-nums focus:outline-none focus:border-ink"
-              />
-              <input
-                type="password"
-                required
-                value={forgotNewPassword}
-                onChange={(e) => setForgotNewPassword(e.target.value)}
-                placeholder="New password"
-                className="h-11 px-4 rounded-xl border border-ink/15 text-[14px] focus:outline-none focus:border-ink"
-              />
+              <div>
+                <span className="block text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium mb-2">
+                  6-Digit Code
+                </span>
+                <div className="grid grid-cols-6 gap-2">
+                  {forgotOtpVals.map((val, idx) => (
+                    <input
+                      key={idx}
+                      id={`forgot-otp-${idx}`}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={val}
+                      onChange={(e) => handleForgotOtpChange(idx, e.target.value)}
+                      onKeyDown={(e) => handleForgotOtpKeyDown(idx, e)}
+                      aria-label={`Reset code digit ${idx + 1}`}
+                      className="h-12 rounded-xl border border-ink/20 bg-[#f5f5f5] text-center text-[18px] font-semibold tabular-nums text-ink focus:bg-white focus:border-ink focus:outline-none transition-colors"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium">
+                  New Password
+                </span>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={forgotNewPassword}
+                  onChange={(e) => setForgotNewPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className="h-11 px-4 rounded-xl border border-ink/15 bg-[#f5f5f5] text-[14px] max-md:text-[16px] focus:bg-white focus:outline-none focus:border-ink transition-colors"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] font-medium">
+                  Confirm Password
+                </span>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={forgotConfirmPassword}
+                  onChange={(e) => setForgotConfirmPassword(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="h-11 px-4 rounded-xl border border-ink/15 bg-[#f5f5f5] text-[14px] max-md:text-[16px] focus:bg-white focus:outline-none focus:border-ink transition-colors"
+                />
+              </label>
+
               <button
                 type="submit"
-                disabled={isLoading}
-                className="h-11 rounded-[54px] bg-ink text-bone text-[12px] font-semibold uppercase tracking-[0.08em] hover:bg-ink disabled:opacity-40 cursor-pointer"
+                disabled={isLoading || forgotOtp.length < 6}
+                className="h-11 rounded-[54px] bg-ink text-bone text-[12px] font-semibold uppercase tracking-[0.08em] hover:bg-[#e83a00] disabled:opacity-40 cursor-pointer transition-colors"
               >
                 {isLoading ? 'Updating…' : 'Update Password'}
               </button>
