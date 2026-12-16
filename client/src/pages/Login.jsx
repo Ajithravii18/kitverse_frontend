@@ -1,8 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import {
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signOut,
+} from 'firebase/auth';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import Modal from '../components/Modal.jsx';
+import {
+  getFirebaseAuth,
+  googleProvider,
+  isFirebaseConfigured,
+  mapFirebaseAuthError,
+} from '../lib/firebase.js';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -17,6 +30,8 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [unverifiedUser, setUnverifiedUser] = useState(null);
+  const [verifyNotice, setVerifyNotice] = useState('');
 
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
@@ -49,11 +64,41 @@ export default function Login() {
     };
   }, [navigate, returnToCheckout]);
 
+  const exchangeFirebaseSession = async (fbUser) => {
+    const idToken = await fbUser.getIdToken(true);
+    const res = await fetch('/api/customer/firebase-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken, rememberMe }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Could not establish session.');
+    }
+    navigate(returnToCheckout ? '/checkout' : '/', {
+      replace: true,
+      state: { signedIn: true, username: data.username },
+    });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
+    setVerifyNotice('');
+    setUnverifiedUser(null);
     try {
+      const auth = getFirebaseAuth();
+      if (auth) {
+        const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+        if (!cred.user.emailVerified) {
+          setUnverifiedUser(cred.user);
+          throw new Error('Please verify your email address from the link we sent you before signing in.');
+        }
+        await exchangeFirebaseSession(cred.user);
+        return;
+      }
+
       const res = await fetch('/api/customer/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -68,7 +113,41 @@ export default function Login() {
         state: { signedIn: true, username: data.username },
       });
     } catch (err) {
-      setError(err.message);
+      setError(mapFirebaseAuthError(err));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    setIsLoading(true);
+    setError(null);
+    setVerifyNotice('');
+    setUnverifiedUser(null);
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      await exchangeFirebaseSession(cred.user);
+    } catch (err) {
+      setError(mapFirebaseAuthError(err));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!unverifiedUser) return;
+    setIsLoading(true);
+    setError(null);
+    setVerifyNotice('');
+    try {
+      await sendEmailVerification(unverifiedUser);
+      await signOut(getFirebaseAuth());
+      setUnverifiedUser(null);
+      setVerifyNotice('Verification email sent. Check your inbox and spam folder, then sign in.');
+    } catch (err) {
+      setError(mapFirebaseAuthError(err));
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +157,20 @@ export default function Login() {
     e.preventDefault();
     setIsLoading(true);
     setForgotError('');
+    setForgotSuccess('');
     try {
+      const auth = getFirebaseAuth();
+      if (auth) {
+        await sendPasswordResetEmail(auth, forgotEmail.trim());
+        setForgotSuccess('Password reset link sent to your email. Check your inbox and spam folder.');
+        setTimeout(() => {
+          setShowForgotModal(false);
+          setForgotEmail('');
+          setForgotSuccess('');
+        }, 2200);
+        return;
+      }
+
       const res = await fetch('/api/customer/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -88,7 +180,7 @@ export default function Login() {
       if (!res.ok) throw new Error(data.error || 'Failed to send reset code');
       setForgotStep(2);
     } catch (err) {
-      setForgotError(err.message);
+      setForgotError(mapFirebaseAuthError(err));
     } finally {
       setIsLoading(false);
     }
@@ -204,7 +296,23 @@ export default function Login() {
 
             {error && (
               <div role="alert" className="mb-3 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[12.5px]">
-                {error}
+                <p>{error}</p>
+                {unverifiedUser && (
+                  <button
+                    type="button"
+                    disabled={isLoading}
+                    onClick={handleResendVerification}
+                    className="mt-1.5 font-semibold underline underline-offset-4 cursor-pointer disabled:opacity-40"
+                  >
+                    Resend verification email
+                  </button>
+                )}
+              </div>
+            )}
+
+            {verifyNotice && (
+              <div role="status" className="mb-3 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[12.5px]">
+                {verifyNotice}
               </div>
             )}
 
@@ -273,6 +381,30 @@ export default function Login() {
                 </button>
               </form>
 
+            {isFirebaseConfigured && (
+              <div className="mt-3">
+                <div className="relative flex items-center justify-center my-3">
+                  <span className="h-px w-full bg-black/10" />
+                  <span className="px-3 text-[11px] uppercase tracking-[0.08em] text-[#6e6e6e] bg-white">or</span>
+                  <span className="h-px w-full bg-black/10" />
+                </div>
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={handleGoogleSignIn}
+                  className="w-full h-10 max-md:min-h-[44px] rounded-full border border-black/15 bg-white hover:bg-[#f5f5f5] text-[#0a0a0a] text-[13px] font-medium inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
+              </div>
+            )}
+
             <div className="mt-4 pt-4 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12.5px] text-[#6e6e6e]">
               <span>New to Kitverse?</span>
               <Link
@@ -295,9 +427,11 @@ export default function Login() {
             Reset your password
           </h2>
           <p className="text-[13px] text-ink-muted mb-5">
-            {forgotStep === 1
-              ? 'Enter your account email and we will send a 6-digit verification code.'
-              : `Enter the 6-digit code sent to ${forgotEmail} and choose a new password.`}
+            {isFirebaseConfigured
+              ? 'Enter your account email and we will send a password reset link.'
+              : forgotStep === 1
+                ? 'Enter your account email and we will send a 6-digit verification code.'
+                : `Enter the 6-digit code sent to ${forgotEmail} and choose a new password.`}
           </p>
 
           {forgotError && (

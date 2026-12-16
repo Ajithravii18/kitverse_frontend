@@ -1,8 +1,21 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import {
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendEmailVerification,
+  signInWithPopup,
+  reload,
+} from 'firebase/auth';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import Modal from '../components/Modal.jsx';
+import {
+  getFirebaseAuth,
+  googleProvider,
+  isFirebaseConfigured,
+  mapFirebaseAuthError,
+} from '../lib/firebase.js';
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -56,7 +69,19 @@ export default function SignUp() {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
+    setResendNotice('');
     try {
+      const auth = getFirebaseAuth();
+      if (auth) {
+        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+        if (username.trim()) {
+          await updateProfile(cred.user, { displayName: username.trim() });
+        }
+        await sendEmailVerification(cred.user);
+        setStep('verify');
+        return;
+      }
+
       const res = await fetch('/api/customer/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -66,7 +91,66 @@ export default function SignUp() {
       if (!res.ok) throw new Error(data.error || 'Registration failed');
       setStep('verify');
     } catch (err) {
-      setError(err.message);
+      setError(mapFirebaseAuthError(err));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCheckFirebaseVerification = async (e) => {
+    e.preventDefault();
+    const auth = getFirebaseAuth();
+    if (!auth?.currentUser) {
+      setError('Please sign in again after verifying your email.');
+      return;
+    }
+    setIsLoading(true);
+    setError(null);
+    try {
+      await reload(auth.currentUser);
+      if (!auth.currentUser.emailVerified) {
+        throw new Error('Email is not verified yet. Please click the link in your inbox (check spam too), then try again.');
+      }
+      const idToken = await auth.currentUser.getIdToken(true);
+      const res = await fetch('/api/customer/firebase-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken, username: username.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not complete registration.');
+      navigate(returnToCheckout ? '/checkout' : '/', {
+        replace: true,
+        state: { signedIn: true, username: data.username },
+      });
+    } catch (err) {
+      setError(mapFirebaseAuthError(err));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    setIsLoading(true);
+    setError(null);
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      const idToken = await cred.user.getIdToken(true);
+      const res = await fetch('/api/customer/firebase-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not establish session.');
+      navigate(returnToCheckout ? '/checkout' : '/', {
+        replace: true,
+        state: { signedIn: true, username: data.username },
+      });
+    } catch (err) {
+      setError(mapFirebaseAuthError(err));
     } finally {
       setIsLoading(false);
     }
@@ -97,6 +181,13 @@ export default function SignUp() {
     setError(null);
     setResendNotice('');
     try {
+      const auth = getFirebaseAuth();
+      if (auth?.currentUser) {
+        await sendEmailVerification(auth.currentUser);
+        setResendNotice(`Verification link re-sent to ${email}`);
+        return;
+      }
+
       const res = await fetch('/api/customer/resend-verification', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -106,7 +197,7 @@ export default function SignUp() {
       if (!res.ok) throw new Error(data.error || 'Failed to resend code');
       setResendNotice(`A new 6-digit code has been sent to ${email}`);
     } catch (err) {
-      setError(err.message);
+      setError(mapFirebaseAuthError(err));
     } finally {
       setIsLoading(false);
     }
@@ -172,7 +263,15 @@ export default function SignUp() {
               </h1>
               {step === 'verify' && (
                 <p className="text-[13px] text-ink-muted mt-1.5">
-                  Enter the 6-digit code sent to <strong className="text-ink">{email}</strong>.
+                  {isFirebaseConfigured ? (
+                    <>
+                      We sent a verification link to <strong className="text-ink">{email}</strong>. Click the link in your inbox (or spam folder), then continue below.
+                    </>
+                  ) : (
+                    <>
+                      Enter the 6-digit code sent to <strong className="text-ink">{email}</strong>.
+                    </>
+                  )}
                 </p>
               )}
             </div>
@@ -244,6 +343,58 @@ export default function SignUp() {
                 >
                   {isLoading ? 'Creating account…' : 'Create Account →'}
                 </button>
+
+                {isFirebaseConfigured && (
+                  <>
+                    <div className="relative flex items-center justify-center my-1">
+                      <span className="h-px w-full bg-black/10" />
+                      <span className="px-3 text-[11px] uppercase tracking-[0.08em] text-ink-muted bg-white">or</span>
+                      <span className="h-px w-full bg-black/10" />
+                    </div>
+                    <button
+                      type="button"
+                      disabled={isLoading}
+                      onClick={handleGoogleSignUp}
+                      className="w-full h-11 rounded-[54px] border border-black/15 bg-white hover:bg-[#f5f5f5] text-ink text-[13px] font-medium inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-40 cursor-pointer"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                      </svg>
+                      <span>Continue with Google</span>
+                    </button>
+                  </>
+                )}
+              </form>
+            ) : isFirebaseConfigured ? (
+              <form onSubmit={handleCheckFirebaseVerification} className="flex flex-col gap-5">
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full h-11 rounded-[54px] bg-ink hover:bg-ink text-bone text-[13px] font-semibold uppercase tracking-[0.08em] transition-all disabled:opacity-40 cursor-pointer"
+                >
+                  {isLoading ? 'Checking…' : "I've verified my email → Continue"}
+                </button>
+
+                <div className="flex items-center justify-between text-[13px] text-ink-muted">
+                  <button
+                    type="button"
+                    onClick={handleResendOtp}
+                    disabled={isLoading}
+                    className="font-semibold text-ink underline underline-offset-4 hover:text-ink-muted cursor-pointer"
+                  >
+                    Resend verification link
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep('register')}
+                    className="hover:text-ink cursor-pointer"
+                  >
+                    Change email
+                  </button>
+                </div>
               </form>
             ) : (
               <form onSubmit={handleVerify} className="flex flex-col gap-5">
