@@ -36,8 +36,8 @@ const AUTH_PAGE_CSS = `
 .kv-auth__footer a{color:inherit;text-decoration:none}
 .kv-auth__footer a:hover{color:#0a0a0a}
 .kv-auth__visual{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:34px clamp(28px,5vw,72px);isolation:isolate;background:#0d0705;color:#fff}
-.kv-auth__visual-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.06) contrast(1.05);opacity:.68}
-.kv-auth__visual:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 24% 66%,rgba(232,58,0,.28),transparent 54%),linear-gradient(180deg,rgba(12,8,6,.42) 0%,rgba(12,8,6,.22) 38%,rgba(10,6,4,.88) 100%);pointer-events:none}
+.kv-auth__visual-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.06) contrast(1.05);opacity:.78}
+.kv-auth__visual:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(10,8,8,.58) 0%,rgba(10,8,8,.34) 40%,rgba(10,6,4,.88) 100%);pointer-events:none}
 .kv-auth__visual-top{display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.7);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .kv-auth__visual-copy{position:relative;z-index:1;margin:auto 0;max-width:540px;padding:48px 0}
 .kv-auth__visual-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:rgba(255,255,255,.72);font-size:13px}
@@ -48,7 +48,7 @@ const AUTH_PAGE_CSS = `
 .kv-auth__otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
 .kv-auth__otp input{min-width:0;height:58px;border:1px solid rgba(10,10,10,.16);border-radius:8px;background:#fff;color:#0a0a0a;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .kv-auth :is(a,button,input):focus-visible{outline:2px solid #e83a00;outline-offset:3px}
-@media(max-width:900px){.kv-auth{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(13,7,5,.72),rgba(13,7,5,.88)),url('/images/hero/auth-signup-bg.jpg') center/cover no-repeat}.kv-auth__form-panel{display:flex;flex-direction:column;gap:24px;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) clamp(20px,7vw,48px) max(16px,env(safe-area-inset-bottom));background:transparent;color:#fff}.kv-auth__brand{color:#fff}.kv-auth__brand-mark{border-color:rgba(255,255,255,.78)}.kv-auth__form-wrap{width:min(100%,440px);padding:clamp(22px,6vw,34px);border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.28)}.kv-auth__footer{color:rgba(255,255,255,.62)}.kv-auth__footer a:hover{color:#fff}.kv-auth__visual{display:none}.kv-auth__input{font-size:16px}.kv-auth__switch{gap:10px}}
+@media(max-width:900px){.kv-auth{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(13,7,5,.72),rgba(13,7,5,.88)),url('/images/hero/auth-jerseys-collage.jpg') center/cover no-repeat}.kv-auth__form-panel{display:flex;flex-direction:column;gap:24px;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) clamp(20px,7vw,48px) max(16px,env(safe-area-inset-bottom));background:transparent;color:#fff}.kv-auth__brand{color:#fff}.kv-auth__brand-mark{border-color:rgba(255,255,255,.78)}.kv-auth__form-wrap{width:min(100%,440px);padding:clamp(22px,6vw,34px);border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.28)}.kv-auth__footer{color:rgba(255,255,255,.62)}.kv-auth__footer a:hover{color:#fff}.kv-auth__visual{display:none}.kv-auth__input{font-size:16px}.kv-auth__switch{gap:10px}}
 @media(max-width:480px){.kv-auth__form-panel{padding-right:16px;padding-left:16px}.kv-auth__title{font-size:42px}.kv-auth__copy{margin-bottom:22px}.kv-auth__otp{gap:5px}.kv-auth__otp input{height:52px}.kv-auth__switch{flex-wrap:wrap}}
 @media(max-width:360px){.kv-auth__form-panel{gap:16px}.kv-auth__form-wrap{padding:18px}.kv-auth__title{font-size:36px}.kv-auth__copy{margin:10px 0 16px}.kv-auth__field{gap:5px;margin-bottom:10px}.kv-auth__input{height:46px}.kv-auth__check{margin:2px 0 12px}.kv-auth__submit{height:48px}.kv-auth__switch{margin-top:16px;padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.kv-auth__input,.kv-auth__submit{transition:none}}
@@ -323,7 +323,7 @@ export default function SignUp() {
 
       <aside className="kv-auth__visual" aria-label="Kitverse matchday studio">
         <img
-          src="/images/hero/auth-signup-bg.jpg"
+          src="/images/hero/auth-jerseys-collage.jpg"
           alt=""
           aria-hidden="true"
           className="kv-auth__visual-img"
