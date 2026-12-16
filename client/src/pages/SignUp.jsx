@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
-  createUserWithEmailAndPassword,
-  updateProfile,
-  sendEmailVerification,
   signInWithPopup,
-  reload,
 } from 'firebase/auth';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
@@ -71,17 +67,6 @@ export default function SignUp() {
     setError(null);
     setResendNotice('');
     try {
-      const auth = getFirebaseAuth();
-      if (auth) {
-        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-        if (username.trim()) {
-          await updateProfile(cred.user, { displayName: username.trim() });
-        }
-        await sendEmailVerification(cred.user);
-        setStep('verify');
-        return;
-      }
-
       const res = await fetch('/api/customer/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -91,40 +76,7 @@ export default function SignUp() {
       if (!res.ok) throw new Error(data.error || 'Registration failed');
       setStep('verify');
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleCheckFirebaseVerification = async (e) => {
-    e.preventDefault();
-    const auth = getFirebaseAuth();
-    if (!auth?.currentUser) {
-      setError('Please sign in again after verifying your email.');
-      return;
-    }
-    setIsLoading(true);
-    setError(null);
-    try {
-      await reload(auth.currentUser);
-      if (!auth.currentUser.emailVerified) {
-        throw new Error('Email is not verified yet. Please click the link in your inbox (check spam too), then try again.');
-      }
-      const idToken = await auth.currentUser.getIdToken(true);
-      const res = await fetch('/api/customer/firebase-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken, username: username.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not complete registration.');
-      navigate(returnToCheckout ? '/checkout' : '/', {
-        replace: true,
-        state: { signedIn: true, username: data.username },
-      });
-    } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      setError(err.message);
     } finally {
       setIsLoading(false);
     }
@@ -181,13 +133,6 @@ export default function SignUp() {
     setError(null);
     setResendNotice('');
     try {
-      const auth = getFirebaseAuth();
-      if (auth?.currentUser) {
-        await sendEmailVerification(auth.currentUser);
-        setResendNotice(`Verification link re-sent to ${email}`);
-        return;
-      }
-
       const res = await fetch('/api/customer/resend-verification', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -197,7 +142,7 @@ export default function SignUp() {
       if (!res.ok) throw new Error(data.error || 'Failed to resend code');
       setResendNotice(`A new 6-digit code has been sent to ${email}`);
     } catch (err) {
-      setError(mapFirebaseAuthError(err));
+      setError(err.message);
     } finally {
       setIsLoading(false);
     }
@@ -263,15 +208,7 @@ export default function SignUp() {
               </h1>
               {step === 'verify' && (
                 <p className="text-[13px] text-ink-muted mt-1.5">
-                  {isFirebaseConfigured ? (
-                    <>
-                      We sent a verification link to <strong className="text-ink">{email}</strong>. Click the link in your inbox (or spam folder), then continue below.
-                    </>
-                  ) : (
-                    <>
-                      Enter the 6-digit code sent to <strong className="text-ink">{email}</strong>.
-                    </>
-                  )}
+                  Enter the 6-digit code sent to <strong className="text-ink">{email}</strong>.
                 </p>
               )}
             </div>
@@ -367,34 +304,6 @@ export default function SignUp() {
                     </button>
                   </>
                 )}
-              </form>
-            ) : isFirebaseConfigured ? (
-              <form onSubmit={handleCheckFirebaseVerification} className="flex flex-col gap-5">
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full h-11 rounded-[54px] bg-ink hover:bg-ink text-bone text-[13px] font-semibold uppercase tracking-[0.08em] transition-all disabled:opacity-40 cursor-pointer"
-                >
-                  {isLoading ? 'Checking…' : "I've verified my email → Continue"}
-                </button>
-
-                <div className="flex items-center justify-between text-[13px] text-ink-muted">
-                  <button
-                    type="button"
-                    onClick={handleResendOtp}
-                    disabled={isLoading}
-                    className="font-semibold text-ink underline underline-offset-4 hover:text-ink-muted cursor-pointer"
-                  >
-                    Resend verification link
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStep('register')}
-                    className="hover:text-ink cursor-pointer"
-                  >
-                    Change email
-                  </button>
-                </div>
               </form>
             ) : (
               <form onSubmit={handleVerify} className="flex flex-col gap-5">
