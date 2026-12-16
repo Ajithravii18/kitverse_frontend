@@ -3,12 +3,12 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Modal from '../components/Modal.jsx';
 
 const AUTH_PAGE_CSS = `
-.kv-auth{min-height:100svh;background:#fff;color:#0a0a0a;display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);isolation:isolate}
+.kv-auth{min-height:100svh;background:#0d0705;color:#0a0a0a;display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);isolation:isolate}
 .kv-auth *{box-sizing:border-box}
-.kv-auth__form-panel{min-width:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:28px clamp(24px,4vw,64px) 24px;background:linear-gradient(to right,rgba(10,10,10,.055) 1px,transparent 1px),#fff;background-size:56px 100%}
+.kv-auth__form-panel{min-width:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:28px clamp(24px,4vw,64px) 24px;background:#fff}
 .kv-auth__brand{display:inline-flex;width:max-content;align-items:center;gap:9px;color:#0a0a0a;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
 .kv-auth__brand-mark{width:28px;height:28px;display:grid;place-items:center;border:1px solid #0a0a0a;border-radius:50%}
-.kv-auth__form-wrap{width:min(100%,420px);margin:auto;padding:48px 0}
+.kv-auth__form-wrap{width:min(100%,420px);margin:auto;padding:48px 0;color:#0a0a0a}
 .kv-auth__eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:#707070;font-size:12px;font-weight:600}
 .kv-auth__eyebrow:before{content:"";width:28px;height:2px;background:#e83a00}
 .kv-auth__title{margin:0;max-width:11ch;font-family:var(--font-display);font-size:clamp(38px,4vw,58px);line-height:.96;font-weight:650;letter-spacing:-.055em;text-wrap:balance}
@@ -35,17 +35,23 @@ const AUTH_PAGE_CSS = `
 .kv-auth__footer{display:flex;align-items:center;justify-content:space-between;color:#8a8a8a;font-size:12px}
 .kv-auth__footer a{color:inherit;text-decoration:none}
 .kv-auth__footer a:hover{color:#0a0a0a}
-.kv-auth__visual{position:relative;min-height:100svh;overflow:hidden;background:#0e0e0e}
-.kv-auth__visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.88) contrast(1.04)}
-.kv-auth__visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.03) 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.68) 100%)}
-.kv-auth__visual-caption{position:absolute;z-index:1;right:clamp(24px,4vw,56px);bottom:34px;left:clamp(24px,4vw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#fff}
-.kv-auth__visual-caption strong{display:block;max-width:8ch;font-family:var(--font-display);font-size:clamp(30px,3vw,48px);line-height:.92;letter-spacing:-.05em}
-.kv-auth__visual-caption span{font-size:11px;line-height:1.5;text-align:right;text-transform:uppercase;letter-spacing:.08em}
+.kv-auth__visual{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:34px clamp(28px,5vw,72px);isolation:isolate;background:radial-gradient(ellipse at 74% 30%,rgba(0,180,216,.26),transparent 46%),radial-gradient(ellipse at 26% 62%,rgba(232,58,0,.46),transparent 58%),linear-gradient(160deg,#15100e 0%,#0d0705 58%,#080706 100%);color:#fff}
+.kv-auth__visual:before{content:"";position:absolute;z-index:-1;width:min(60vw,760px);aspect-ratio:1;right:-18%;top:9%;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.018),inset 0 0 120px rgba(0,180,216,.1)}
+.kv-auth__visual:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.22),transparent 38%,rgba(14,5,3,.62));pointer-events:none}
+.kv-auth__visual-top{display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.7);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.kv-auth__visual-copy{position:relative;z-index:1;margin:auto 0;max-width:540px;padding:48px 0}
+.kv-auth__visual-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:rgba(255,255,255,.72);font-size:13px}
+.kv-auth__visual-kicker:before{content:"";width:28px;height:2px;background:#e83a00}
+.kv-auth__visual-title{display:block;margin:0;font-family:var(--font-display);font-size:clamp(54px,7vw,104px);font-weight:600;line-height:.86;letter-spacing:-.065em;text-wrap:balance}
+.kv-auth__visual-note{max-width:34ch;margin:22px 0 0;color:rgba(255,255,255,.66);font-size:14px;line-height:1.6}
+.kv-auth__wordmark{position:absolute;z-index:0;right:24px;bottom:18px;left:clamp(24px,5vw,72px);overflow:hidden;color:rgba(255,255,255,.075);font-family:var(--font-display);font-size:clamp(58px,11.5vw,176px);font-weight:800;line-height:.8;letter-spacing:-.07em;white-space:nowrap;pointer-events:none}
+.kv-auth__recovery-dialog{width:min(440px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:clamp(20px,5vw,32px);border-radius:16px}
 .kv-auth__otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
 .kv-auth__otp input{min-width:0;height:58px;border:1px solid rgba(10,10,10,.16);border-radius:8px;background:#fff;color:#0a0a0a;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .kv-auth :is(a,button,input):focus-visible{outline:2px solid #e83a00;outline-offset:3px}
-@media(max-width:900px){.kv-auth{grid-template-columns:1fr}.kv-auth__form-panel{min-height:100svh;padding:24px clamp(20px,7vw,48px);background-size:48px 100%}.kv-auth__visual{display:none}.kv-auth__form-wrap{padding:36px 0}}
-@media(max-width:480px){.kv-auth__form-panel{padding:20px 18px}.kv-auth__title{font-size:42px}.kv-auth__copy{margin-bottom:22px}.kv-auth__otp{gap:5px}.kv-auth__otp input{height:52px}}
+@media(max-width:900px){.kv-auth{grid-template-columns:1fr;background:radial-gradient(ellipse at 88% 12%,rgba(0,180,216,.22),transparent 36%),radial-gradient(ellipse at 6% 44%,rgba(232,58,0,.42),transparent 52%),linear-gradient(160deg,#15100e 0%,#0d0705 56%,#080706 100%)}.kv-auth__form-panel{display:flex;flex-direction:column;gap:24px;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) clamp(20px,7vw,48px) max(16px,env(safe-area-inset-bottom));background:transparent;color:#fff}.kv-auth__brand{color:#fff}.kv-auth__brand-mark{border-color:rgba(255,255,255,.78)}.kv-auth__form-wrap{width:min(100%,440px);padding:clamp(22px,6vw,34px);border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.28)}.kv-auth__footer{color:rgba(255,255,255,.62)}.kv-auth__footer a:hover{color:#fff}.kv-auth__visual{display:none}.kv-auth__input{font-size:16px}.kv-auth__switch{gap:10px}.kv-auth__recovery-dialog{max-height:calc(100dvh - 24px)}}
+@media(max-width:480px){.kv-auth__form-panel{padding-right:16px;padding-left:16px}.kv-auth__title{font-size:42px}.kv-auth__copy{margin-bottom:22px}.kv-auth__otp{gap:5px}.kv-auth__otp input{height:52px}.kv-auth__switch{flex-wrap:wrap}.kv-auth__recovery-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:22px 18px;border-radius:14px}}
+@media(max-width:360px){.kv-auth__form-panel{gap:16px}.kv-auth__form-wrap{padding:18px}.kv-auth__title{font-size:36px}.kv-auth__copy{margin:10px 0 16px}.kv-auth__field{gap:5px;margin-bottom:10px}.kv-auth__input{height:46px}.kv-auth__check{margin:2px 0 12px}.kv-auth__submit{height:48px}.kv-auth__switch{margin-top:16px;padding-top:14px}.kv-auth__recovery-dialog{padding:18px 16px}}
 @media(prefers-reduced-motion:reduce){.kv-auth__input,.kv-auth__submit{transition:none}}
 `;
 
@@ -336,19 +342,23 @@ export default function Login() {
         </div>
       </section>
 
-      <aside className="kv-auth__visual" aria-label="Kitverse matchday edit">
-        <img
-          src="/images/hero/barca-team-launch.jpg"
-          alt="Three supporters wearing Barcelona shirts in a studio campaign"
-        />
-        <div className="kv-auth__visual-caption">
-          <strong>Wear the colours.</strong>
-          <span>Season 26/27<br />The matchday edit</span>
+      <aside className="kv-auth__visual" aria-label="Kitverse matchday studio">
+        <div className="kv-auth__visual-top">
+          <span>Kitverse / Studio</span>
+          <span>26—27</span>
         </div>
+        <div className="kv-auth__visual-copy">
+          <p className="kv-auth__visual-kicker">Made for matchday</p>
+          <strong className="kv-auth__visual-title">Wear your<br />colours.</strong>
+          <p className="kv-auth__visual-note">
+            Your club. Your kit. Ready for the next match.
+          </p>
+        </div>
+        <div className="kv-auth__wordmark" aria-hidden="true">KITVERSE</div>
       </aside>
 
       {showForgotModal && (
-        <Modal label="Reset Password" className="w-[min(440px,92vw)] p-6 sm:p-8" onClose={() => setShowForgotModal(false)}>
+        <Modal label="Reset Password" className="kv-auth__recovery-dialog w-[min(440px,92vw)] p-6 sm:p-8" onClose={() => setShowForgotModal(false)}>
           <span className="text-xs uppercase tracking-[0.14em] text-ink-muted font-semibold">Account Recovery</span>
           <h2 className="text-[24px] font-semibold tracking-[-0.03em] text-ink mt-1 mb-2 pr-8">
             Reset your password
