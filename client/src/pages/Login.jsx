@@ -17,6 +17,16 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [isMobileBg, setIsMobileBg] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => setIsMobileBg(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
@@ -184,20 +194,29 @@ export default function Login() {
   }
 
   return (
-    <div className="mrw-page min-h-screen bg-[#f5f5f3] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
+    <div className="mrw-page min-h-screen bg-[#0d0705] text-[#0a0a0a] flex flex-col selection:bg-[#0e0e0e] selection:text-white">
       <Navbar />
 
-      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#f5f5f3]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-70"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(10,10,10,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.045) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
-        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-black/10 bg-white shadow-[0_20px_60px_-24px_rgba(10,10,10,0.14)] overflow-hidden">
+      <main className="h-[calc(100dvh-66px)] max-md:h-auto max-md:min-h-[calc(100dvh-66px)] max-md:py-6 min-h-[540px] relative flex items-center justify-center py-4 px-4 sm:px-6 overflow-hidden bg-[#0d0705]">
+        <div className="mrw-hero-media" aria-hidden="true">
+          <video
+            key={isMobileBg ? 'mobile' : 'desktop'}
+            className="mrw-hero-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero/heatpress-poster.jpg"
+          >
+            <source
+              src={isMobileBg ? '/videos/jersey-heatpress-mobile.mp4?v=1' : '/videos/jersey-heatpress.mp4?v=3'}
+              type="video/mp4"
+            />
+          </video>
+          <div className="mrw-hero-scrim" />
+        </div>
+        <div className="relative z-10 w-full max-w-[880px] mx-auto grid grid-cols-1 lg:grid-cols-12 rounded-[20px] border border-white/15 bg-white shadow-[0_32px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
           {/* Editorial Black Panel */}
           <div className="hidden lg:flex lg:col-span-5 bg-[#0e0e0e] text-white flex-col justify-between p-7 border-r border-white/10">
 
