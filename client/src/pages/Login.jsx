@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import Navbar from '../components/Navbar.jsx';
-import Footer from '../components/Footer.jsx';
 import Modal from '../components/Modal.jsx';
 
 export default function Login() {
@@ -184,35 +182,32 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0b0c] text-[#0a0a0a] flex flex-col selection:bg-[#0a0a0a] selection:text-white">
-      <Navbar />
+    <div className="min-h-screen bg-white text-[#0a0a0a] grid grid-cols-1 lg:grid-cols-2 selection:bg-[#0a0a0a] selection:text-white">
+      {/* Left: Pure White Form Column */}
+      <div className="flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-16 xl:px-24 min-h-screen">
+        <div>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-display text-[15px] font-semibold uppercase tracking-[-0.02em] text-[#0a0a0a] hover:opacity-75 transition-opacity"
+          >
+            <svg className="w-[22px] h-[13px]" viewBox="0 0 28 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M2 14h24" />
+              <path d="M6 14a8 8 0 0 1 16 0" />
+              <path d="M14 2v3M5 6l2 2M23 6l-2 2" />
+            </svg>
+            <span>KITVERSE</span>
+          </Link>
+        </div>
 
-      <main className="relative flex-1 flex items-center justify-center px-4 py-10 sm:py-14 overflow-hidden">
-        {/* Subtle studio backdrop */}
-        <img
-          src="/images/hero/barca-team-launch.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-25 grayscale scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,11,12,0.55)_0%,rgba(11,11,12,0.92)_75%)]"
-        />
-
-        {/* Focused Auth Card */}
-        <div className="relative z-10 w-full max-w-[430px] rounded-2xl bg-white border border-black/5 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.6)] p-7 sm:p-9">
-          <div className="mb-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#737373] mb-1.5">
-              Kitverse Account
-            </p>
-            <h1 className="font-display text-[26px] sm:text-[28px] font-semibold tracking-[-0.025em] text-[#0a0a0a] leading-tight">
+        <div className="w-full max-w-[380px] mx-auto my-auto py-10">
+          <div className="mb-7">
+            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a0a0a] leading-tight">
               Sign in
             </h1>
-            <p className="mt-1.5 text-[13.5px] text-[#666666]">
+            <p className="mt-1.5 text-[14px] text-[#666666]">
               {returnToCheckout
-                ? 'Sign in to continue to express checkout.'
-                : 'Access your orders, saved addresses, and drops.'}
+                ? 'Sign in to continue to checkout.'
+                : 'Welcome back. Enter your details below.'}
             </p>
           </div>
 
@@ -224,7 +219,7 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="text-[12.5px] font-medium text-[#171717]">Email address</span>
+              <span className="text-[12.5px] font-medium text-[#171717]">Email</span>
               <input
                 type="email"
                 required
@@ -244,7 +239,7 @@ export default function Login() {
                     setForgotEmail(email);
                     setShowForgotModal(true);
                   }}
-                  className="text-[12px] font-medium text-[#666666] hover:text-[#0a0a0a] transition-colors cursor-pointer"
+                  className="text-[12.5px] font-medium text-[#666666] hover:text-[#0a0a0a] transition-colors cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -275,7 +270,7 @@ export default function Login() {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="w-4 h-4 rounded accent-[#0a0a0a] cursor-pointer"
               />
-              <span className="text-[13px] text-[#525252]">Keep me signed in on this device</span>
+              <span className="text-[13px] text-[#525252]">Keep me signed in</span>
             </label>
 
             <button
@@ -287,19 +282,33 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-neutral-100 flex items-center justify-between text-[13px] text-[#666666]">
-            <span>New to Kitverse?</span>
+          <p className="mt-7 text-center text-[13px] text-[#666666]">
+            Don&apos;t have an account?{' '}
             <Link
               to={`/signup${authQuery}`}
               className="font-medium text-[#0a0a0a] hover:underline underline-offset-4"
             >
               Create account
             </Link>
-          </div>
+          </p>
         </div>
-      </main>
 
-      <Footer />
+        <div className="text-[12px] text-[#8a8a8a] flex items-center justify-between">
+          <span>© 2026 KITVERSE</span>
+          <Link to="/shop" className="hover:text-[#0a0a0a] transition-colors">
+            Browse archive
+          </Link>
+        </div>
+      </div>
+
+      {/* Right: Clean Full-Height Photo */}
+      <div className="hidden lg:block relative bg-[#0e0e0e] overflow-hidden min-h-screen">
+        <img
+          src="/images/hero/barca-26-27-plinth.jpg"
+          alt="Kitverse archival jersey"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+      </div>
 
       {showForgotModal && (
         <Modal label="Reset Password" className="w-[min(440px,92vw)] p-6 sm:p-8" onClose={() => setShowForgotModal(false)}>
