@@ -1174,7 +1174,8 @@ export default function Storefront() {
                         .map((part, idx) => (
                           <p
                             key={idx}
-                            className="mrw-hero-notice m-0 w-full text-left whitespace-normal break-words text-[13px] leading-[1.5] font-medium text-white/95"
+                            className="mrw-hero-notice fx-rotator m-0 w-full text-left whitespace-normal break-words text-[13px] leading-[1.5] font-medium text-white/95"
+                            data-word={part}
                           >
                             {part}
                           </p>
