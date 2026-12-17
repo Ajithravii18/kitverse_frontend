@@ -1113,15 +1113,6 @@ export default function Storefront() {
                       </div>
                     ))}
                 </div>
-                {liveContent['announcement-bar'].ctaLabel && (
-                  <Link
-                    to={liveContent['announcement-bar'].ctaHref || '/shop'}
-                    className="mrw-link-cta self-start text-[12px] text-white"
-                  >
-                    <span>{liveContent['announcement-bar'].ctaLabel}</span>
-                    <ArrowUpRight />
-                  </Link>
-                )}
               </aside>
             )}
 
@@ -1190,15 +1181,6 @@ export default function Storefront() {
                           </div>
                         ))}
                     </div>
-                    {liveContent['announcement-bar'].ctaLabel && (
-                      <Link
-                        to={liveContent['announcement-bar'].ctaHref || '/shop'}
-                        className="mrw-link-cta self-start text-[11.5px] text-white"
-                      >
-                        <span>{liveContent['announcement-bar'].ctaLabel}</span>
-                        <ArrowUpRight />
-                      </Link>
-                    )}
                   </div>
                 )}
             </div>

@@ -74,8 +74,6 @@ export default function AdminContent() {
       } else if (key === 'announcement-bar') {
         defaultTemplate = {
           text: 'Free standard shipping on orders above ₹1,499 — Dispatched from Kochi',
-          ctaLabel: 'Shop drops',
-          ctaHref: '/shop',
           isActive: true,
         };
       } else if (key === 'featured-products') {
