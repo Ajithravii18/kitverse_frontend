@@ -1156,7 +1156,7 @@ export default function Storefront() {
                 (liveContent['announcement-bar'].text ||
                   liveContent['announcement-bar'].content ||
                   liveContent['announcement-bar'].description) && (
-                  <div className="md:hidden mt-4 border-l-2 border-white/80 pl-3 pr-8 py-0.5 text-left items-start text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)] flex flex-col gap-1">
+                  <div className="md:hidden mt-5 w-full text-left items-start text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)] flex flex-col gap-1.5">
                     <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/85">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
@@ -1164,7 +1164,7 @@ export default function Storefront() {
                       </span>
                       00/ Notice
                     </span>
-                    <div className="flex flex-col gap-0.5">
+                    <div className="flex flex-col gap-0.5 w-full">
                       {(
                         liveContent['announcement-bar'].text ||
                         liveContent['announcement-bar'].content ||

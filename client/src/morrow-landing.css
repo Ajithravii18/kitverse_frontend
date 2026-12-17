@@ -2305,16 +2305,17 @@
   100%     { transform: translateY(-100%); opacity: 0; }
 }
 .mrw-hero-notice.fx-rotator {
-  font: 500 12.5px/1.4 var(--font-sans, 'Inter', sans-serif);
+  font: 500 12.5px/1.45 var(--font-sans, 'Inter', sans-serif);
   letter-spacing: -0.01em;
   text-align: left;
   width: 100%;
+  color: rgba(255, 255, 255, 0.92);
+  clip-path: none;
+  animation: fx-rotator-slide 2.8s cubic-bezier(.7, 0, .3, 1) infinite;
 }
 .mrw-hero-notice.fx-rotator::before {
-  content: attr(data-word);
-  color: var(--ink-2);
-  text-align: left;
-  animation: fx-rotator-slide 2.8s cubic-bezier(.7, 0, .3, 1) infinite;
+  content: none;
+  display: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-rotator {
