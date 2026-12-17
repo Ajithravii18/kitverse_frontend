@@ -316,6 +316,7 @@ export default function AdminContent() {
                         <div className="p-5 bg-paper flex flex-col gap-4">
                           {Object.entries(parsed).map(([key, val]) => {
                             if (key === 'isActive') return null;
+                            if (selectedKey === 'announcement-bar' && (key === 'ctaLabel' || key === 'ctaHref')) return null;
                             if (Array.isArray(val)) {
                               return (
                                 <label key={key} className="flex flex-col gap-1.5">
